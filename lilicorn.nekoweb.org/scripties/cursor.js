@@ -5,6 +5,8 @@ function initCursorTrail() {
     img.src = imageUrl;
     img.alt = "";
     img.draggable = false;
+    img.style.pointerEvents = "none";
+    img.style.mouseEvents = "none";
     img.style.cssText =
       "position:fixed;left:0;top:0;display:block;mouse-events:none;pointer-events:none;z-index:9999";
     document.body.append(img);
@@ -23,6 +25,8 @@ function initCursorTrail() {
       img.style.transform =
         `translate3d(${positions[i].x}px, ${positions[i].y}px, 0)`;
       img.style.opacity = String(1 - i / (traillist.length - 1));
+    img.style.pointerEvents = "none";
+    img.style.mouseEvents = "none";
     });
   }
 
