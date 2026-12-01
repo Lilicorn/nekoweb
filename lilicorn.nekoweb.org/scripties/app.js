@@ -4,17 +4,15 @@ const mobile = window.matchMedia("(max-width: 768px)");
 window.addEventListener("popup-removed", manageDarkness);
 const popupContainer = document.getElementById("popup-container");
 
-if (!mobile.matches) {
-	setTimeout(function () {
-		popupContainer.hidden = false;
-		layer.style.zIndex = 9000;
-		manageDarkness();
-	}, 2000);
-}
+setTimeout(function () {
+	popupContainer.hidden = false;
+	layer.style.zIndex = 9000;
+	manageDarkness();
+}, 2000);
 
 function manageDarkness() {
 	const popups = document.querySelectorAll(".popup");
-	if (popups.length == 0 || mobile.matches) layer.style.height = "0";
+	if (popups.length == 0) layer.style.height = "0";
 	else layer.style.height = "100%";
 }
 
@@ -36,7 +34,7 @@ document.addEventListener("click", (e) => {
 	}
 });
 
-window.addEventListener("resize", manageDarkness);
+window.addEventListener("DOMContextLoaded", manageDarkness);
 
 // navbar shit
 // >>>
