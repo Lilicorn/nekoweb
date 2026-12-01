@@ -1,0 +1,812 @@
+<!----
+ ~ 2010s apple style music player made by @b8nadryl on twitter/x
+ ~ code pastebin link:
+ ~ source code: https://github.com/sayantanm19/js-music-player
+---->
+
+<head>
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+
+  <style>
+    :root {
+      --color-gray: hotpink;
+      --color-gray-shadow: rgba(128, 128, 128, 0.27);
+      --color-gray-shadow-soft: rgba(128, 128, 128, 0.17);
+      --color-highlight: #fff2e5;
+      --color-seek-track: var(--color-gray);
+      --color-near-black: #222;
+      --color-black: #0a0a0a;
+      --color-white: #ffffff;
+      --color-pink: hotpink;
+      --color-transparent: transparent;
+    }
+
+
+
+    .player {
+      width: fit-content;
+      border: var(--color-gray) solid 2px;
+      border-radius: 50px;
+      background: linear-gradient(0deg, var(--color-gray) 0%, var(--color-gray) 30%, var(--color-highlight) 100%);
+      padding: 5px;
+    }
+
+    @media (max-width: 912px) {
+      #music {
+        container-type: inline-size;
+      }
+
+      .player {
+        transform: scale(clamp(0.5, calc(100cqi / 300px), 1));
+        transform-origin: center;
+      }
+    }
+
+    .player * {
+      color: var(--color-pink);
+    }
+
+
+    .player a {
+      text-decoration: none !important;
+    }
+
+    .player a:hover {
+      text-decoration-line: underline !important;
+      text-decoration-style: wavy !important;
+      color: hotpink;
+    }
+
+    .player .seek_slider {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: var(--color-seek-track);
+      opacity: 0.7;
+      -webkit-transition: .2s;
+      transition: opacity .2s;
+      border-radius: 8px;
+    }
+
+    .player .seek_slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      width: 8px;
+      height: 8px;
+      background: var(--color-highlight);
+      cursor: pointer;
+      border-radius: 50%;
+      border: 1px solid var(--color-gray);
+      padding-top: 3px;
+      position: relative;
+      bottom: 3px;
+    }
+
+    .player button,
+    .player input,
+    .player label,
+    .player option,
+    .player select,
+    .player table,
+    .player textarea,
+    .player ul.tree-view {
+      -webkit-font-smoothing: none;
+      font-size: 11px
+    }
+
+    .player h1 {
+      font-size: 5rem
+    }
+
+    .player h2 {
+      font-size: 2.5rem
+    }
+
+    .player h3 {
+      font-size: 2rem
+    }
+
+    .player h4 {
+      font-size: 1.5rem
+    }
+
+    .player u {
+      border-bottom: .5px solid var(--color-near-black);
+      text-decoration: none
+    }
+
+    .player button,
+    .player input[type=reset],
+    .player input[type=submit] {
+      border: none;
+      border-radius: 0;
+      box-sizing: border-box;
+      color: var(--color-transparent);
+      min-height: 23px;
+      min-width: 75px;
+      padding: 0 12px;
+      text-shadow: 0 0 var(--color-near-black)
+    }
+
+    .player .vertical-bar,
+    .player button,
+    .player input[type=reset],
+    .player input[type=submit].vertical-bar {
+      height: 20px;
+      width: 4px
+    }
+
+    .player button:not(:disabled):active,
+    .player input[type=reset]:not(:disabled):active,
+    .player input[type=submit]:not(:disabled):active {
+      opacity: 0.5
+    }
+
+    @media (not(hover)) {
+
+      .player button:not(:disabled):hover,
+      .player input[type=reset]:not(:disabled):hover,
+      .player input[type=submit]:not(:disabled):hover {
+        box-shadow: inset -1px -1px var(--color-highlight), inset 1px 1px var(--color-black), inset -2px -2px var(--color-gray), inset 2px 2px var(--color-gray)
+      }
+    }
+
+    .player button:focus,
+    .player input[type=reset]:focus,
+    .player input[type=submit]:focus {
+      opacity: 1
+    }
+
+    .player button::-moz-focus-inner,
+    .player input[type=reset]::-moz-focus-inner,
+    .player input[type=submit]::-moz-focus-inner {
+      border: 0
+    }
+
+    .player :disabled,
+    .player :disabled+label,
+    .player input[readonly],
+    .player input[readonly]+label {
+      color: var(--color-gray)
+    }
+
+    .player :disabled+label,
+    .player button:disabled,
+    .player input[type=reset]:disabled,
+    .player input[type=submit]:disabled {
+      text-shadow: 1px 1px 0 var(--color-highlight)
+    }
+
+
+
+
+    @media (not(hover)) {
+      .player button:not(:disabled):hover {
+        box-shadow: inset -1px -1px var(--color-highlight), inset 1px 1px var(--color-black), inset -2px -2px var(--color-gray), inset 2px 2px var(--color-gray)
+      }
+    }
+
+
+    .player>.content,
+    .player .title-bar {
+      -webkit-font-smoothing: none;
+      font-size: 11px;
+    }
+
+    .player>.content {
+      padding: 10px;
+      width: 290px;
+    }
+
+
+    .player>.content-body {
+      display: block;
+      margin: auto;
+      border-radius: 0;
+    }
+
+
+
+    .player input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+    }
+
+    .player input[type=range]:focus {
+      outline: none;
+    }
+
+    /* settings for chrome browsers */
+    .player input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 2px;
+      /* thickness of seeking track */
+      cursor: pointer;
+    }
+
+
+    /* settings for firefox browsers */
+    .player input[type=range]::-moz-range-track {
+      width: 100%;
+      height: 10px;
+      /* thickness of seeking track */
+      cursor: pointer;
+    }
+
+    .player .flex {
+      display: flex;
+    }
+
+
+
+
+
+
+    .player #musicplayer {
+      display: block;
+      float: right;
+      background: linear-gradient(0deg, var(--color-white), var(--color-highlight)) padding-box, linear-gradient(to top, var(--color-highlight), var(--color-gray)) border-box;
+      border-radius: 40px;
+      border: 2px solid var(--color-transparent);
+      margin-left: 8px;
+      padding-left: 10px;
+      box-shadow: 1px 1px 10px 0px var(--color-gray-shadow) inset;
+      -webkit-box-shadow: 1px 1px 10px 0px var(--color-gray-shadow) inset;
+      -moz-box-shadow: 1px 1px 10px 0px var(--color-gray-shadow) inset;
+    }
+
+
+    .player .wheel {
+      display: block;
+      justify-content: center;
+      margin: auto;
+      background: linear-gradient(var(--color-highlight), var(--color-white)) padding-box, linear-gradient(to top, var(--color-white), var(--color-gray)) border-box;
+      border-radius: 50px;
+      border: 2px solid var(--color-transparent);
+      padding-top: 0px;
+      box-shadow: 1px 1px 10px 0px var(--color-gray-shadow) inset;
+      -webkit-box-shadow: 1px 1px 10px 0px var(--color-gray-shadow) inset;
+      -moz-box-shadow: 1px 1px 10px 0px var(--color-gray-shadow) inset;
+    }
+
+    .player .innerwheel {
+      border-radius: 50px;
+      border: none;
+
+      padding: 9px;
+      padding-left: 10px;
+      padding-right: 12px;
+      margin: 0;
+      box-shadow: 1px 1px 10px 0px var(--color-gray-shadow-soft) inset;
+      -webkit-box-shadow: 1px 1px 10px 0px var(--color-gray-shadow-soft) inset;
+      -moz-box-shadow: 1px 1px 10px 0px var(--color-gray-shadow-soft) inset;
+
+    }
+
+    .player th {
+      width: 20px;
+
+      margin: 0;
+    }
+
+    .player .fas fa-minus {
+      margin: 0;
+      padding-bottom: 5px;
+    }
+
+
+    .player .wheelcontrols {
+      font-size: 14px !important;
+      /* size of controls */
+      text-align: center;
+      padding-top: 2px;
+      color: var(--color-gray);
+      opacity: 0.8;
+    }
+
+    .player .wheelcontrols button {
+      background: none;
+      border: none;
+      color: var(--color-gray);
+      opacity: 0.6;
+      font-size: 14px;
+      padding: 2px;
+      cursor: pointer;
+    }
+
+    .player .wheelcontrols button:hover {
+      opacity: 1;
+    }
+
+    .player .controls button:hover {
+      opacity: 1;
+
+    }
+
+    .player .controls button[aria-pressed="true"] {
+      opacity: 1;
+    }
+
+    .player .playpause-track button {
+      display: block;
+      color: var(--color-gray);
+      font-size: 20px;
+      margin: auto;
+    }
+
+    .player .playpause-track {
+      font-size: 22px !important;
+      padding: 3px;
+    }
+
+    .player .songtitle {
+      padding: 25px;
+      /* padding around song title */
+      color: var(--color-pink);
+      padding-bottom: 0;
+      margin-left: 15px;
+      margin-right: 20px;
+      font-size: 16px;
+      display: block;
+    }
+
+    .player .controls button {
+      display: block;
+
+      margin-left: 15px;
+      font-size: 14px !important;
+      /* size of controls */
+      text-align: center;
+      color: var(--color-pink);
+      opacity: 0.6
+    }
+
+    .player .playlist-control {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 23px;
+      margin-left: 25px;
+      color: var(--color-pink);
+      opacity: 0.6;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .player .playlist-control:hover,
+    .player .playlist-control:focus-within {
+      opacity: 1;
+    }
+
+    .player .playlist-control select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .player button {
+      min-width: 20px;
+      background: none;
+
+      text-align: center;
+    }
+
+    .player button:active {
+      opacity: 0.7;
+    }
+
+
+    .player .seeking {
+      display: flex;
+      justify-content: space-evenly;
+      padding: 10px;
+      /* padding around seeking bar */
+      padding-left: 0;
+      padding-bottom: 0px;
+      color: var(--color-gray);
+    }
+
+    .player .current-time {
+      padding-right: 5px;
+    }
+
+    .player .total-duration {
+      padding-left: 5px;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="player">
+    <div class="content">
+
+      <div class="content-body">
+        <div class="flex">
+          <div class="wheel" style="height:100px;width:100px;">
+            <div class="wheelcontrols">
+              <button class="fas fa-plus" onclick="volumeUp()" style="padding-top:4px; padding-bottom:0;"></button>
+            </div>
+            <table class="wheelcontrols">
+              <th>
+                <button class="fas fa-backward" onclick="prevTrack()"></button>
+              </th>
+              <th class="innerwheel">
+                <button class="playpause-track fas fa-play" onclick="playpauseTrack()"></button>
+              </th>
+              <th>
+                <button class="fas fa-forward" onclick="nextTrack()"></button>
+              </th>
+            </table>
+            <div class="wheelcontrols" style="padding:0;">
+              <button class="fas fa-minus" onclick="volumeDown()"></button>
+            </div>
+          </div>
+
+          <div id="musicplayer">
+
+            <div class="flex">
+              <marquee scrollamount="4" class="songtitle"></marquee>
+            </div>
+
+            <div class="seeking">
+              <div class="current-time">00:00</div>
+
+              <input type="range" min="1" max="100" value="0" class="seek_slider" onchange="seekTo()">
+
+              <div class="total-duration">0:00</div>
+            </div>
+
+            <table class="controls">
+              <tr>
+                <td>
+                  <button type="button" class="loop-toggle" aria-pressed="false" onclick="toggleLoop()">
+                    <div class="fas fa-sync"></div>
+                  </button>
+                </td>
+                <td>
+                  <label class="playlist-control">
+                    <span class="fas fa-music" aria-hidden="true"></span>
+                    <select aria-label="Choose playlist">
+                      <option value="1">dnb / "breakcore"</option>
+                      <option value="2" selected>dubstep (mainlyyy) </option>
+                    </select>
+                  </label>
+                </td>
+                <td>
+                  <button title="doesnt work :(">
+                    <div class="fas fa-random"></div>
+                  </button>
+                </td>
+              </tr>
+            </table>
+
+            <audio id="songitself" src=""></audio>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script>
+  // initiate variables
+  let track_name = document.querySelector(".songtitle");
+  let playpause_btn = document.querySelector(".playpause-track");
+  let next_btn = document.querySelector(".next-track");
+  let prev_btn = document.querySelector(".prev-track");
+  let seek_slider = document.querySelector(".seek_slider");
+  let curr_time = document.querySelector(".current-time");
+  let total_duration = document.querySelector(".total-duration");
+  let track_index = 0;
+  let isPlaying = false;
+  let updateTimer;
+
+  let chosenlist = [];
+  // create new audio element
+  let curr_track = document.getElementById("songitself");
+  //
+  // DEFINE YOUR SONGS HERE!!!!!
+  // MORE THAN FOUR SONGS CAN BE ADDED!!
+  // JUST ADD ANOTHER BRACKET WITH NAME AND PATH
+  // CATBOX.MOE IS RECOMMENDED FOR UPLOADING MP3 FILES
+  let track_list_1 = [{
+    name: "splitter - sumbody",
+    path: "https://files.catbox.moe/yj1dcs.mp3",
+    link: "https://youtu.be/Zx9c2ZImygA"
+  },
+  {
+    name: "goreshit - lonely",
+    path: "https://files.catbox.moe/ct2eiw.mp3",
+    link: "https://www.youtube.com/watch?v=Sdr-3P13Ppo"
+  },
+  {
+    name: "motel ghoul - sad love",
+    path: "https://files.catbox.moe/cqdoce.mp3",
+    link: "https://www.youtube.com/watch?v=WezeISjLSKA"
+  },
+  {
+    name: "eightiesheadachetape - what we did in the desert",
+    path: "https://files.catbox.moe/89lest.mp3",
+    link: "https://www.youtube.com/watch?v=t-BIwxvGRRI"
+  },
+  {
+    name: "cynthoni - death of the endless",
+    path: "https://files.catbox.moe/f7wbsu.mp3",
+    link: "https://www.youtube.com/watch?v=YzzgFyo3mHM"
+  },
+  {
+    name: 'i\\believe\\in\\angels - heaven',
+    path: "https://files.catbox.moe/3dfj0k.mp3",
+    link: "https://www.youtube.com/watch?v=R8QFFAVo2JU"
+  },
+  {
+    name: 'remara- belief and seeing are both often wrong',
+    path: "https://files.catbox.moe/q0dm3i.mp3",
+    link: "https://www.youtube.com/watch?v=A3ReIsCkJd4"
+  },
+  {
+    name: 'conspiracy (gargaj) - chaos theory',
+    path: "https://files.catbox.moe/hel1lf.mp3",
+    link: "https://youtu.be/MAnhcUNHRW0"
+  },
+  {
+    name: "sewerslvt - the grilled fish's ballad",
+    path: "https://files.catbox.moe/y06uql.mp3",
+    link: "https://www.youtube.com/watch?v=loqNdeBmMpU"
+  }
+  ];
+  let track_list_2 = [
+
+    {
+      name: "splitter - get on my level!",
+      path: "https://files.catbox.moe/3mw813.mp3",
+      link: "https://www.youtube.com/watch?v=YsYh9ZJg4aE"
+    },
+    {
+      name: "splitter - limits VIP",
+      path: "https://files.catbox.moe/iq2gs3.mp3",
+      link: "https://www.youtube.com/watch?v=WvPaY9uCMKg"
+    },
+    {
+      name: "splitter - trinity",
+      path: "https://files.catbox.moe/sc8nz4.mp3",
+      link: "https://www.youtube.com/watch?v=5FIzKjQM9Yg"
+    },
+    {
+      name: "bobawhale - michelin star",
+      path: "https://files.catbox.moe/09fg9c.mp3",
+      link: "https://www.youtube.com/watch?v=uTYrQs-yrBQ"
+    },
+    {
+      name: "(VOLUME WARNING!!) splitter - gotdafeeling! (✦ ‿ ✦) つ",
+      path: "https://files.catbox.moe/k4kek5.mp3",
+      link: "https://www.youtube.com/watch?v=etnx2EW2SjM"
+    },
+    {
+      name: "(VOLUME WARNING!!) splitter - skunkbeat",
+      path: "https://files.catbox.moe/ynw226.mp3",
+      link: "https://www.youtube.com/watch?v=o2CV6eMDR2Y"
+    },
+    {
+      name: "splitter - threshold",
+      path: "https://files.catbox.moe/ukevc5.mp3",
+      link: "https://www.youtube.com/watch?v=8rM3cBiLW2E"
+    },
+    {
+      name: "splitter - daydream",
+      path: "https://files.catbox.moe/vh7h2d.mp3",
+      link: "https://www.youtube.com/watch?v=eiXPjo9ibDY"
+    },
+    {
+      name: "skybreak - can't let go",
+      path: "https://files.catbox.moe/oeaojm.mp3",
+      link: "https://www.youtube.com/watch?v=FOly1yxGX9U"
+    },
+    {
+      name: "skybreak, viiq - run in circles",
+      path: "https://files.catbox.moe/qswbow.mp3",
+      link: "https://www.youtube.com/watch?v=spnAqsPpf_I"
+    },
+    {
+      name: "atura - like this (skybreak remix)",
+      path: "https://files.catbox.moe/fvv9d8.mp3",
+      link: "https://www.youtube.com/watch?v=ljiDq6L6GR4"
+    },
+    {
+      name: "(volume warning?) mr. bill, kll smth - useless & nasty (protial remix)",
+      path: "https://files.catbox.moe/t2un1k.mp3",
+      link: "https://www.youtube.com/watch?v=CysH0D1xQtc"
+    },
+  ];
+  //
+  //
+  //
+
+
+
+  document.querySelector('select').addEventListener('change', function () {
+
+    chosenlist = choosealist();
+    track_index = 0;
+    loadTrack(track_index);
+    if (isPlaying) playTrack();
+  })
+
+  function choosealist() {
+    switch (document.querySelector("select").value) {
+      default: chosenlist = track_list_1; break;
+      case "1": chosenlist = track_list_1; break;
+      case "2": chosenlist = track_list_2; break;
+    }
+
+
+    return chosenlist;
+  }
+
+  //
+  //
+  function loadTrack(track_index) {
+    clearInterval(updateTimer);
+    choosealist();
+    // load a new track
+
+
+    resetValues();
+    curr_track.src = chosenlist[track_index].path;
+    curr_track.load();
+    updateTrackTitle("Loading song...");
+    // set an interval of 1000 milliseconds for updating the seek slider
+    updateTimer = setInterval(seekUpdate, 1000);
+
+  }
+
+  function updateTrackTitle(status = "") {
+    if (status) {
+      track_name.innerHTML = `<span style="color: grey;">${status}</span>`;
+      return;
+    }
+    else {
+      const track = chosenlist[track_index];
+      track_name.innerHTML = `<a  href="${track.link}" target="_blank" title="song credits"><p style="margin:0;padding:0">${track.name}</p></a>`;
+    }
+  }
+
+  // reset values
+  function resetValues() {
+    curr_time.textContent = "0:00";
+    total_duration.textContent = "0:00";
+    seek_slider.value = 0;
+  }
+  // checks if song is playing
+  function playpauseTrack() {
+    if (!isPlaying) playTrack();
+    else pauseTrack();
+  }
+  // plays track when play button is pressed
+  function playTrack() {
+    curr_track.play();
+    isPlaying = true;
+    // Update the button class directly
+    let playButton = document.querySelector(".playpause-track");
+    playButton.className = "playpause-track fas fa-pause";
+  }
+
+  function pauseTrack() {
+    curr_track.pause();
+    isPlaying = false;
+    // Update the button class directly  
+    let playButton = document.querySelector(".playpause-track");
+    playButton.className = "playpause-track fas fa-play";
+  }
+
+  // loops a track
+  function toggleLoop() {
+    curr_track.loop = !curr_track.loop;
+    let loopButton = document.querySelector(".loop-toggle");
+    loopButton.setAttribute("aria-pressed", String(curr_track.loop));
+  }
+
+  // moves to the next track
+  function nextTrack() {
+    if (track_index < chosenlist.length - 1)
+      track_index += 1;
+    else track_index = 0;
+    loadTrack(track_index);
+
+    if (isPlaying) playTrack();
+  }
+  // moves to the previous track
+  function prevTrack() {
+    if (track_index > 0)
+      track_index -= 1;
+    else track_index = chosenlist.length - 1;
+    loadTrack(track_index);
+    if (isPlaying) playTrack();
+  }
+  // move to the next track if the current one finishes playing 
+  curr_track.addEventListener("ended", nextTrack);
+  curr_track.addEventListener("waiting", () => {
+    updateTrackTitle("Loading song...");
+  });
+  curr_track.addEventListener("emptied", () => {
+    updateTrackTitle("Loading a playlist...");
+  });
+  curr_track.addEventListener("stalled", () => {
+    updateTrackTitle("Still loading song...");
+  });
+  curr_track.addEventListener("canplay", () => {
+    updateTrackTitle();
+  });
+  curr_track.addEventListener("playing", () => {
+    updateTrackTitle();
+  });
+  curr_track.addEventListener("error", () => {
+    updateTrackTitle("Could not load this song.");
+  });
+
+
+  //volume control
+  var currentVolume = curr_track.volume;
+
+  function volumeUp() {
+    if (currentVolume < 1.0) {
+      currentVolume = Math.min(1, currentVolume + 0.2);
+      curr_track.volume = currentVolume;
+    }
+  }
+
+  function volumeDown() {
+    if (currentVolume > 0.0) {
+      currentVolume = Math.max(0, currentVolume - 0.2);
+      curr_track.volume = currentVolume;
+    }
+  }
+
+  // seeker slider
+  function seekTo() {
+    seekto = curr_track.duration * (seek_slider.value / 100);
+    curr_track.currentTime = seekto;
+  }
+
+  function seekUpdate() {
+    let seekPosition = 0;
+    // check if the current track duration is a legible number
+    if (!isNaN(curr_track.duration)) {
+      seekPosition = curr_track.currentTime * (100 / curr_track.duration);
+      seek_slider.value = seekPosition;
+      // calculate the time left and the total duration
+      let currentMinutes = Math.floor(curr_track.currentTime / 60);
+      let currentSeconds = Math.floor(curr_track.currentTime - currentMinutes * 60);
+      let durationMinutes = Math.floor(curr_track.duration / 60);
+      let durationSeconds = Math.floor(curr_track.duration - durationMinutes * 60);
+      // adding a zero to the single digit time values
+      if (currentSeconds < 10) {
+        currentSeconds = "0" + currentSeconds;
+      }
+      if (durationSeconds < 10) {
+        durationSeconds = "0" + durationSeconds;
+      }
+      if (currentMinutes < 10) {
+        currentMinutes = currentMinutes;
+      }
+      if (durationMinutes < 10) {
+        durationMinutes = durationMinutes;
+      }
+      curr_time.textContent = currentMinutes + ":" + currentSeconds;
+      total_duration.textContent = durationMinutes + ":" + durationSeconds;
+    }
+  }
+  // load the first track in the tracklist
+  loadTrack(track_index);
+</script>

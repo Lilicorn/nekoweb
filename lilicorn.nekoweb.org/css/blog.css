@@ -1,0 +1,98 @@
+
+
+::selection {
+  background: var(--black);
+  color: var(--white);
+}
+
+
+#postcontainer {
+width: 100%;
+max-width: 800px;
+  background-color: rgba(79, 43, 63, 0.236);
+  border-radius: 15px;
+}
+
+.blog-embed {
+  display: none !important;
+}
+
+.post {
+  border-radius: 15px;
+  border: 3px dashed hotpink;
+  padding: 10px;
+  margin: 10px;
+}
+
+.post h2 {
+  margin: 0 0 5px 0;
+}
+
+.date {
+  color: var(--grey);
+}
+
+.tags {
+  color: hotpink;
+}
+
+img {
+  max-width: 100%;
+}
+
+.modal {
+display: none;
+position: fixed;
+z-index: 1000;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.5);
+}
+
+/* Centered modal box */
+.modal-content {
+background-image: url('https://i.ibb.co/M5G1hy5x/Project-Name-62.gif');
+width: 300px;
+padding: 20px;
+border: 1px black solid;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+
+/* Close button (X) */
+.close {
+float: right;
+cursor: pointer;
+font-size: 20px;
+position: relative;
+top: -15px;
+}
+
+.modal-content .titlebar {
+display: flex;
+align-items: flex-start;
+justify-content: space-between;
+}
+
+.modal-content textarea {
+height: 150px; 
+}
+
+/* Form inputs */
+.modal-content input,
+.modal-content textarea,
+.modal-content button {
+
+color: white;
+background-image: url('https://i.ibb.co/M5G1hy5x/Project-Name-62.gif');
+width: 100%;
+}
+
+
+
+
+

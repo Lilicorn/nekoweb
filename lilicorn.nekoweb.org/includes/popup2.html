@@ -1,0 +1,144 @@
+<style>
+	  #mypopup2 {
+	      position: fixed;
+	      top: 300px;
+	      left: 140px;
+	      width: 300px;
+	      height: 250px;
+	      border-radius: 20px;
+	      border: 2px solid black;
+	      border-bottom-width: 6px;
+	      background: url('https://i.ibb.co/270pMLwr/ezgif-com-crop.gif');
+	      color: black;
+	      overflow: hidden;
+	z-index: 9998;
+
+	  }
+
+
+
+
+	  #mypopup2.closed{
+	  	height: 35px;
+	  }
+
+	  #mypopup2 *{
+	  	color: black;
+	  }
+
+	  #mypopup2 .popup-body {
+	      width: 100%;
+	      height: 80%;
+	      display: flex;
+	      align-items: center;
+	      justify-content: center;
+	      align-self: center;
+	      margin: auto;
+	  }
+
+	  #mypopup2 .popup-top {
+	      cursor: move;
+	      text-align: right;
+	      height: 30px;
+	      border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+	      border-top-right-radius: 20px;
+	      border-top-left-radius: 20px;
+	      padding-right: 10px;
+	      background-color: hotpink;
+	  }
+
+	  #mypopup2 .popup-content {
+	      background-color: white;
+	      width: 85%;
+	      height: 85%;
+	      padding: 5px;
+	  }
+
+	  #mypopup2 button {
+	      height: 20px;
+	      width: 20px;
+	      font-size:10px;
+	      background-color: white;
+	      border-radius: 5px;
+	  }
+	  #mypopup2 button[disabled="true"] {
+	      color: grey;
+	      background-color: lightgrey;
+	      border-style: inset;
+	  }
+	  #mypopup2 .hint{
+
+	      font-size:10px;
+	      background-color: rgba(128, 128, 128, 0.5);
+	      width: max-content;
+	      font-style: italic;
+	  }
+</style>
+
+<div id="mypopup2" class="popup">
+	<div class="popup-top">
+		<button class="collapse_">_</button>
+		<button disabled="true">⃞</button>
+		<button class="removex">x</button>
+	</div>
+	<div class="popup-body">
+		<div class="popup-content">
+			<p>WELL HOW ABOUT TWOOOOOO</p>
+			<img
+				height="100"
+				width="100%"
+				src="https://i.pinimg.com/736x/89/14/9d/89149dbf2b88f9267eb8ccd75a208a44.jpg"
+			/>
+		</div>
+	</div>
+	<p class="hint">(drag 2 move it!)</p>
+</div>
+
+<script>
+	//This example uses vanilla JavaScript to accomplish draggable elements!
+	//You can choose to have an element with the class "popup-top" inside of your draggable popup that will act as the "handle" for the popup or it will attach to the element itself
+
+	function makeDraggable(element) {
+	    //Make an element draggable (or if it has a .popup-top class, drag based on the .popup-top element)
+	    let currentPosX = 0,
+	        currentPosY = 0,
+	        previousPosX = 0,
+	        previousPosY = 0;
+
+	    element.querySelector('.popup-top').onmousedown = dragMouseDown;
+
+	    function dragMouseDown(e) {
+	        //Prevent any default action on this element (you can remove if you need this element to perform its default action)
+	        e.preventDefault();
+	        //Get the mouse cursor position and set the initial previous positions to begin
+	        previousPosX = e.clientX;
+	        previousPosY = e.clientY;
+	        //When the mouse is let go, call the closing event
+	        document.onmouseup = closeDragElement;
+	        //call a function whenever the cursor moves
+	        document.onmousemove = elementDrag;
+	    }
+
+	    function elementDrag(e) {
+	        //Prevent any default action on this element (you can remove if you need this element to perform its default action)
+	        e.preventDefault();
+	        //Calculate the new cursor position by using the previous x and y positions of the mouse
+	        currentPosX = previousPosX - e.clientX;
+	        currentPosY = previousPosY - e.clientY;
+	        //Replace the previous positions with the new x and y positions of the mouse
+	        previousPosX = e.clientX;
+	        previousPosY = e.clientY;
+	        //Set the element's new position
+	        element.style.top = (element.offsetTop - currentPosY) + 'px';
+	        element.style.left = (element.offsetLeft - currentPosX) + 'px';
+	    }
+
+	    function closeDragElement() {
+	        //Stop moving when mouse button is released and release events
+	        document.onmouseup = null;
+	        document.onmousemove = null;
+	    }
+	}
+
+	makeDraggable(document.querySelector('#mypopup2'));
+</script>

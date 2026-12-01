@@ -1,0 +1,160 @@
+// popup stuff
+const layer = document.querySelector(".darkness");
+const mobile = window.matchMedia("(max-width: 768px)");
+window.addEventListener("popup-removed", manageDarkness);
+const popupContainer = document.getElementById("popup-container");
+
+if (!mobile.matches) {
+	setTimeout(function () {
+		popupContainer.hidden = false;
+		layer.style.zIndex = 9000;
+		manageDarkness();
+	}, 2000);
+}
+
+function manageDarkness() {
+	const popups = document.querySelectorAll(".popup");
+	if (popups.length == 0 || mobile.matches) layer.style.height = "0";
+	else layer.style.height = "100%";
+}
+
+//popup handlers
+document.addEventListener("click", (e) => {
+	if (e.target.closest(".removex")) {
+		e.target.closest(".popup").remove();
+		window.dispatchEvent(
+			new CustomEvent("popup-removed", {
+				bubbles: true,
+				composed: true,
+			}),
+		);
+	}
+});
+document.addEventListener("click", (e) => {
+	if (e.target.closest(".collapse_")) {
+		e.target.closest(".popup").classList.toggle("closed");
+	}
+});
+
+window.addEventListener("resize", manageDarkness);
+
+// navbar shit
+// >>>
+
+const section = document.getElementById("page-content");
+const pageFiles = {
+	home: "./pages/home.html",
+	blog: "./pages/blog.html",
+	webmistress: "./pages/webmistress.html",
+	drawing: "./pages/drawing.html",
+};
+let blogScriptPromise;
+let drawingScriptPromise;
+let currentRequest = 0;
+
+async function loadPage(page) {
+	const file = pageFiles[page];
+
+	if (typeof file !== "string") {
+		window.location.assign("./not_found.html");
+		return;
+	}
+
+	const requestId = ++currentRequest;
+
+	if (typeof window.destroyBlogPage === "function") {
+		window.destroyBlogPage();
+	}
+	if (typeof window.destroyDrawingPage === "function") {
+		window.destroyDrawingPage();
+	}
+
+	try {
+		const response = await fetch(file);
+		if (response.status === 404) {
+			window.location.assign("./not_found.html");
+			return;
+		}
+
+		if (!response.ok) {
+			throw new Error(
+				`Page request failed (${response.status}): ${file}`,
+			);
+		}
+
+		const content = await response.text();
+		if (requestId !== currentRequest) return;
+
+		section.innerHTML = content;
+
+		if (page === "blog") {
+			await loadBlogScript();
+			if (requestId !== currentRequest) return;
+			window.initBlogPage();
+		} else if (page === "drawing") {
+			await loadDrawingScript();
+			if (requestId !== currentRequest) return;
+			window.initDrawingPage();
+		}
+	} catch (error) {
+		if (requestId !== currentRequest) return;
+		section.textContent = "page load error... yikes";
+	}
+}
+
+document.querySelector("nav").addEventListener("click", (event) => {
+	const link = event.target.closest("a[data-page]");
+
+	event.preventDefault();
+	window.history.pushState(null, "", link.href);
+	loadPage(link.dataset.page);
+});
+
+function loadBlogScript() {
+	if (typeof window.initBlogPage === "function") {
+		return Promise.resolve();
+	}
+
+	if (!blogScriptPromise) {
+		blogScriptPromise = new Promise((resolve, reject) => {
+			const script = document.createElement("script");
+			script.src = "./scripties/blog.js";
+			script.onload = resolve;
+			script.onerror = () => {
+				blogScriptPromise = null;
+				reject(new Error(`Could not load blog script: ${script.src}`));
+			};
+			document.body.appendChild(script);
+		});
+	}
+
+	return blogScriptPromise;
+}
+function loadDrawingScript() {
+	if (typeof window.initDrawingPage === "function") {
+		return Promise.resolve();
+	}
+
+	if (!drawingScriptPromise) {
+		drawingScriptPromise = new Promise((resolve, reject) => {
+			const script = document.createElement("script");
+			script.src = "./scripties/draw.js";
+			script.onload = resolve;
+			script.onerror = () => {
+				drawingScriptPromise = null;
+				reject(
+					new Error(`Could not load drawing script: ${script.src}`),
+				);
+			};
+			document.body.appendChild(script);
+		});
+	}
+
+	return drawingScriptPromise;
+}
+
+window.addEventListener("popstate", () =>
+	loadPage(new URLSearchParams(window.location.search).get("page") || "home"),
+);
+
+loadPage(new URLSearchParams(window.location.search).get("page") || "home");
