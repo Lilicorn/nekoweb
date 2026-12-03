@@ -11,6 +11,7 @@ p {
 	margin: 0;
 	padding: 0;
 	color: white;
+	accent-color: hotpink !important;
 }
 
 p {
@@ -78,7 +79,7 @@ nav {
 	display: grid;
 	grid-template-columns: repeat(2, max-content);
 	gap: 0.15rem 1rem;
-	max-height: 190px !important;
+	max-height: 200px !important;
 	width: 100%;
 }
 
@@ -112,7 +113,7 @@ nav {
 	width: 100%;
 	padding: 20px;
 	border-radius: 20px;
-	border: 1px solid white;
+	border: 2px solid black;
 	background-color: #0000005d;
 }
 
@@ -154,18 +155,45 @@ section {
 	max-height: 80vh;
 	max-height: 80dvh;
 	overflow-y: auto;
+	container-type: inline-size;
+	overflow-x: hidden;
+}
+
+divider {
+	width: 250px;
+	height: 30px;
+	display: block;
+	background-image: url("https://media.tenor.com/HvhDUVEICesAAAAj/white-star.gif");
+
+	background-size: 100% 100%;
+	margin: auto;
 }
 
 a,
 h1,
 h2,
 nav div::after {
+	position: relative;
 	color: hotpink;
 	text-shadow:
 		-1px -1px 0 var(--outline),
 		1px -1px 0 var(--outline),
 		-1px 1px 0 var(--outline),
 		2px 2px 0 var(--outline);
+	width: max-content;
+	max-width: 95%;
+}
+
+h1::after,
+h2::after {
+	content: "";
+	width: 30px;
+	height: 30px;
+	background-image: url("https://i.ibb.co/svbJ6bwb/ezgif-81e017573867b730.gif");
+	background-size: 100% 100%;
+	position: absolute;
+	bottom: 0;
+	right: -20px;
 }
 
 h1 {
@@ -182,7 +210,7 @@ h3 {
 }
 
 nav div::after {
-	content: "the Lilicorn-er :)";
+	content: "the Lilicorn-er";
 }
 
 a {
@@ -259,8 +287,8 @@ iframe.exception {
 		font-size: 0.9em;
 	}
 	body {
-		margin: 30px 0;
-		padding: 40px 20px;
+		margin: 15px 0;
+		padding: 20px 10px;
 	}
 
 	#thegrid {

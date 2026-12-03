@@ -1,19 +1,33 @@
 // popup stuff
-const layer = document.querySelector(".darkness");
-const mobile = window.matchMedia("(max-width: 768px)");
-window.addEventListener("popup-removed", manageDarkness);
-const popupContainer = document.getElementById("popup-container");
+//localStorage.clear();
 
-setTimeout(function () {
-	popupContainer.hidden = false;
-	layer.style.zIndex = 9000;
-	manageDarkness();
-}, 2000);
+let noshow = localStorage.getItem("noshow") === "true";
+console.log(noshow);
 
-function manageDarkness() {
-	const popups = document.querySelectorAll(".popup");
-	if (popups.length == 0) layer.style.height = "0";
-	else layer.style.height = "100%";
+window.addEventListener("noshow-changed", (e) => {
+	noshow = e.detail.checked;
+	localStorage.setItem("noshow", String(noshow));
+});
+
+if (!noshow) {
+	const layer = document.querySelector(".darkness");
+	const mobile = window.matchMedia("(max-width: 768px)");
+	window.addEventListener("popup-removed", manageDarkness);
+	const popupContainer = document.getElementById("popup-container");
+
+	setTimeout(function () {
+		popupContainer.hidden = false;
+		layer.style.zIndex = 9000;
+		manageDarkness();
+	}, 2000);
+
+	function manageDarkness() {
+		const popups = document.querySelectorAll(".popup");
+		if (popups.length == 0) layer.style.height = "0";
+		else layer.style.height = "100%";
+	}
+
+	window.addEventListener("DOMContextLoaded", manageDarkness);
 }
 
 //popup handlers
@@ -34,8 +48,6 @@ document.addEventListener("click", (e) => {
 	}
 });
 
-window.addEventListener("DOMContextLoaded", manageDarkness);
-
 // navbar shit
 // >>>
 
@@ -45,6 +57,7 @@ const pageFiles = {
 	blog: "./pages/blog.html",
 	webmistress: "./pages/webmistress.html",
 	drawing: "./pages/drawing.html",
+	wikilanding: "./pages/wikilanding.html",
 };
 let blogScriptPromise;
 let drawingScriptPromise;

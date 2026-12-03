@@ -1,8 +1,8 @@
 <style>
-	  #mypopup2 {
+	  #mypopup2{
 	      position: fixed;
-	      top: 300px;
-	      left: 140px;
+	      top: 200px;
+	      left: 160px;
 	      width: 300px;
 	      height: 250px;
 	      border-radius: 20px;
@@ -11,7 +11,7 @@
 	      background: url('https://i.ibb.co/270pMLwr/ezgif-com-crop.gif');
 	      color: black;
 	      overflow: hidden;
-	z-index: 9998;
+	z-index: 9999;
 
 	  }
 
@@ -45,6 +45,11 @@
 	      border-top-left-radius: 20px;
 	      padding-right: 10px;
 	      background-color: hotpink;
+
+
+	      touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
 	  }
 
 	  #mypopup2 .popup-content {
@@ -60,6 +65,8 @@
 	      font-size:10px;
 	      background-color: white;
 	      border-radius: 5px;
+
+	      touch-action: manipulation;
 	  }
 	  #mypopup2 button[disabled="true"] {
 	      color: grey;
@@ -67,11 +74,33 @@
 	      border-style: inset;
 	  }
 	  #mypopup2 .hint{
-
+	  	padding: 0 10px;
 	      font-size:10px;
-	      background-color: rgba(128, 128, 128, 0.5);
 	      width: max-content;
+	      background-color: rgba(128, 128, 128, 0.5);
 	      font-style: italic;
+	  }
+
+	  @media(max-width:912px){
+
+	  	#mypopup2{
+	  		scale: 0.9;
+	  	}
+
+			.desktop{
+				display: none;
+			}
+			.mobile{
+				display: block;
+			}
+	  }
+	  @media(min-width:913px){
+			.desktop{
+				display: block;
+			}
+			.mobile{
+				display: none;
+			}
 	  }
 </style>
 
@@ -83,12 +112,13 @@
 	</div>
 	<div class="popup-body">
 		<div class="popup-content">
-			<p>WELL HOW ABOUT TWOOOOOO</p>
-			<img
-				height="100"
-				width="100%"
-				src="https://i.pinimg.com/736x/89/14/9d/89149dbf2b88f9267eb8ccd75a208a44.jpg"
-			/>
+			<p>
+				also this page doesnt need TWs yet but it might get some one day
+			</p>
+			<p>
+				until then, cw for
+				<strong>swearing</strong>
+			</p>
 		</div>
 	</div>
 	<p class="hint">(drag 2 move it!)</p>
@@ -105,23 +135,23 @@
 	        previousPosX = 0,
 	        previousPosY = 0;
 
-	    element.querySelector('.popup-top').onmousedown = dragMouseDown;
+	    element.querySelector('.popup-top').onpointerdown = dragMouseDown;
 
 	    function dragMouseDown(e) {
 	        //Prevent any default action on this element (you can remove if you need this element to perform its default action)
-	        e.preventDefault();
+	       // e.preventDefault();
 	        //Get the mouse cursor position and set the initial previous positions to begin
 	        previousPosX = e.clientX;
 	        previousPosY = e.clientY;
 	        //When the mouse is let go, call the closing event
-	        document.onmouseup = closeDragElement;
+	        document.onpointerup = closeDragElement;
 	        //call a function whenever the cursor moves
-	        document.onmousemove = elementDrag;
+	        document.onpointermove = elementDrag;
 	    }
 
 	    function elementDrag(e) {
 	        //Prevent any default action on this element (you can remove if you need this element to perform its default action)
-	        e.preventDefault();
+	       // e.preventDefault();
 	        //Calculate the new cursor position by using the previous x and y positions of the mouse
 	        currentPosX = previousPosX - e.clientX;
 	        currentPosY = previousPosY - e.clientY;
@@ -135,8 +165,8 @@
 
 	    function closeDragElement() {
 	        //Stop moving when mouse button is released and release events
-	        document.onmouseup = null;
-	        document.onmousemove = null;
+	        document.onpointerup = null;
+	        document.onpointermove = null;
 	    }
 	}
 

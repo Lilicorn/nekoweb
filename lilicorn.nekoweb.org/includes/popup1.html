@@ -1,25 +1,8 @@
-<link
-	rel="stylesheet"
-	href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
-	integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N"
-	crossorigin="anonymous"
-/>
-<script
-	src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
-	integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-	crossorigin="anonymous"
-></script>
-<script
-	src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
-	integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
-	crossorigin="anonymous"
-></script>
-
 <style>
-	  #mypopup1 .popup{
+	  #mypopup1 {
 	      position: fixed;
-	      top: 20px;
-	      left: 20px;
+	      top: 30px;
+	      left: 14px;
 	      width: 300px;
 	      height: 250px;
 	      border-radius: 20px;
@@ -27,15 +10,9 @@
 	      border-bottom-width: 6px;
 	      background: url('https://i.ibb.co/270pMLwr/ezgif-com-crop.gif');
 	      color: black;
-	      overflow: hidden;
-	z-index: 9999;
+	z-index: 9998;
+	overflow: hidden;
 
-	  }
-
-	  @keyframes appeardelay{
-	  	0%   {opacity: 0;}
-	 99%  {opacity: 0;}
-	 100%  {opacity: 1;}
 	  }
 
 
@@ -66,6 +43,11 @@
 	      border-top-left-radius: 20px;
 	      padding-right: 10px;
 	      background-color: hotpink;
+
+
+	      touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
 	  }
 
 	  #mypopup1 .popup-content {
@@ -81,6 +63,8 @@
 	      font-size:10px;
 	      background-color: white;
 	      border-radius: 5px;
+
+	      touch-action: manipulation;
 	  }
 	  #mypopup1 button[disabled="true"] {
 	      color: grey;
@@ -88,68 +72,61 @@
 	      border-style: inset;
 	  }
 	  #mypopup1 .hint{
-
+	  	padding: 0 10px;
 	      font-size:10px;
-	      background-color: rgba(128, 128, 128, 0.5);
 	      width: max-content;
+	      background-color: rgba(128, 128, 128, 0.5);
 	      font-style: italic;
 	  }
 
-	  @media(min-width:769px){
-	  	#mypopup1 .mobile{
-	  		display: none;
-	  	}
-	  	#mypopup1 .desktop{
-	  		display: block;
-	  	}
-	  }
 
-	  @media(max-width:768px){
-	  	#mypopup1 .mobile{
-	  		display: block;
+
+
+	  @media(max-width:912px){
+
+	  	#mypopup1{
+	  		scale: 0.9;
 	  	}
-	  	#mypopup1 .desktop{
-	  		display: none;
-	  	}
+
+			.desktop{
+				display: none;
+			}
+			.mobile{
+				display: block;
+			}
+	  }
+	  @media(min-width:913px){
+			.desktop{
+				display: block;
+			}
+			.mobile{
+				display: none;
+			}
 	  }
 </style>
 
-<div id="mypopup1">
-	<div class="popup desktop">
-		<div class="popup-top">
-			<button class="collapse_">_</button>
-			<button disabled="true">⃞</button>
-			<button class="removex">x</button>
-		</div>
-		<div class="popup-body">
-			<div class="popup-content">
-				<p>hi gamers</p>
-				<p>im experimenting with popups</p>
-				<p>do you like them yes or yes</p>
-			</div>
-		</div>
-		<p class="hint">(drag 2 move it!)</p>
+<div id="mypopup1" class="popup">
+	<div class="popup-top">
+		<button class="collapse_">_</button>
+		<button disabled="true">⃞</button>
+		<button class="removex">x</button>
 	</div>
-	<div class="popup mobile">
-		<div class="collapse show" id="popupmobilehref">
-			<a
-				class="btn btn-primary"
-				data-toggle="collapse"
-				href="#popupmobilehref"
-				role="button"
-				aria-expanded="false"
-				aria-controls="popupmobilehref"
-			>
-				Link with href
-			</a>
+	<div class="popup-body">
+		<div class="popup-content">
+			<p>hi gamers</p>
+			<img
+				src="https://i.pinimg.com/originals/29/3a/55/293a55a10b33f45c07ecea5420ec70a6.gif"
+				width="100"
+			/>
+			<p>
+				this page is
+				<strong>mobile friendly!</strong>
+				<sub>(uhh about 90% of the time)</sub>
+			</p>
+		</div>
+	</div>
 
-			<div class="card card-body">
-				Some placeholder content for the collapse component. This panel
-				is hidden by default but revealed when the user activates the
-				relevant trigger.
-			</div>
-		</div>
-	</div>
+	<p class="hint">(drag 2 move it!)</p>
 
 	<script>
 		//This example uses vanilla JavaScript to accomplish draggable elements!
@@ -162,23 +139,23 @@
 		        previousPosX = 0,
 		        previousPosY = 0;
 
-		    element.querySelector('.popup-top').onmousedown = dragMouseDown;
+		    element.querySelector('.popup-top').onpointerdown = dragMouseDown;
 
 		    function dragMouseDown(e) {
 		        //Prevent any default action on this element (you can remove if you need this element to perform its default action)
-		        e.preventDefault();
+		       // e.preventDefault();
 		        //Get the mouse cursor position and set the initial previous positions to begin
 		        previousPosX = e.clientX;
 		        previousPosY = e.clientY;
 		        //When the mouse is let go, call the closing event
-		        document.onmouseup = closeDragElement;
+		        document.onpointerup = closeDragElement;
 		        //call a function whenever the cursor moves
-		        document.onmousemove = elementDrag;
+		        document.onpointermove = elementDrag;
 		    }
 
 		    function elementDrag(e) {
 		        //Prevent any default action on this element (you can remove if you need this element to perform its default action)
-		        e.preventDefault();
+		        //e.preventDefault();
 		        //Calculate the new cursor position by using the previous x and y positions of the mouse
 		        currentPosX = previousPosX - e.clientX;
 		        currentPosY = previousPosY - e.clientY;
@@ -192,8 +169,8 @@
 
 		    function closeDragElement() {
 		        //Stop moving when mouse button is released and release events
-		        document.onmouseup = null;
-		        document.onmousemove = null;
+		        document.onpointerup = null;
+		        document.onpointermove = null;
 		    }
 		}
 

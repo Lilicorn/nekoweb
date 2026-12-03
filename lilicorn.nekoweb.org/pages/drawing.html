@@ -1,143 +1,156 @@
-
 <style>
 
 
+		@media (max-width: 912px) {
 
 
-.canvas-container {
-	
-  position: relative;
-  width: 100%;
-  height: 90%;
-  background: #fff;
-  border: 3px solid hotpink;
-  color: hotpink;
-  border-radius: 8px;
-  overflow: hidden;
-}
+		      .canvas-container  {
+		        scale: clamp(0.6, 100cqi / 500px, 1);
+		        transform-origin: center;
+		        overflow: hidden !important;
+		      }
+		    }
 
-.canvas-container .toolbox {
-  width: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  background: #fff;
-  border-bottom: 2px solid hotpink;
-  flex-wrap: wrap;
-  
-  color: hotpink !important;
-}
+	section{
+		display: flex !important;
+		flex-flow: column nowrap;
+		justify-content: center;
+		align-items:  center;
+	}
 
-.canvas-container .toolbox button {
-  background: none;
-  border: 2px solid transparent;
-  cursor: pointer;
-  font-size: 15px;
-  color: hotpink;
-  padding: 5px 10px;
-  border-radius: 6px;
-  transition: all 0.2s;
-}
+					.canvas-container {
+					  display: grid;
+					  grid-template-rows: auto minmax(0, 1fr) auto;
+			width: 500px;
+					  height: 500px;
+					  box-sizing: border-box;
+					  background: #fff;
+					  border: 3px solid hotpink;
+					  border-radius: 8px;
+					  overflow: hidden;
+					}
 
-.canvas-container .toolbox button:hover {
-  background: rgba(255, 105, 180, 0.3);
-}
+					.canvas-container .toolbox {
+					  width: auto;
+					  display: flex;
+					  align-items: center;
+					  gap: 7px;
+					  padding: 10px 16px;
+					  background: #fff;
+					  border-bottom: 2px solid hotpink;
+					  flex-wrap: wrap;
 
-.canvas-container .toolbox button.active {
-  background: hotpink;
-  color: white;
-  border-color: hotpink;
-}
+					  color: hotpink !important;
+					}
 
-.canvas-container .size-control {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: hotpink;
-  font-size: 14px;
-}
+					.canvas-container .toolbox button {
+					  background: none;
+					  border: 2px solid transparent;
+					  cursor: pointer;
+					  font-size: 15px;
+					  color: hotpink;
+					  padding: 5px 10px;
+					  border-radius: 6px;
+					  transition: all 0.2s;
+					}
 
-.canvas-container input[type="range"] {
-  width: 80px;
-  accent-color: hotpink;
-}
+					.canvas-container .toolbox button:hover {
+					  background: rgba(255, 105, 180, 0.3);
+					}
 
-.canvas-container .color-wrapper {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid hotpink;
-  position: relative;
-}
+					.canvas-container .toolbox button.active {
+					  background: hotpink;
+					  color: white;
+					  border-color: hotpink;
+					}
 
-.canvas-container .color-wrapper input[type="color"] {
-  position: absolute;
-  inset: -5px;
-  width: 150%;
-  height: 150%;
-  cursor: pointer;
-  border: none;
-  padding: 0;
-}
+					.canvas-container .size-control {
+					  display: flex;
+					  align-items: center;
+					  gap: 4px;
+					  color: hotpink;
+					  font-size: 14px;
+					}
 
-.canvas-container canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #fff;
-  cursor: crosshair;
-  touch-action: none;
-}
+					.canvas-container input[type="range"] {
+					  width: 80px;
+					  accent-color: hotpink;
+					}
+
+					.canvas-container .color-wrapper {
+					  width: 24px;
+					  height: 24px;
+					  border-radius: 50%;
+					  overflow: hidden;
+					  border: 2px solid hotpink;
+					  position: relative;
+					}
+
+					.canvas-container .color-wrapper input[type="color"] {
+					  position: absolute;
+					  inset: -5px;
+					  width: 150%;
+					  height: 150%;
+					  cursor: pointer;
+					  border: none;
+					  padding: 0;
+					}
+
+					.canvas-container canvas {
+					  display: block;
+					  width: 100%;
+					  height: 100%;
+					  min-width: 0;
+					  min-height: 0;
+					  background: #fff;
+					  cursor: crosshair;
+					  touch-action: none;
+					}
 
 
 
-.canvas-container .send-btn {
-  position: absolute;
-  bottom: 0px;
-  right: 0;
-  width: 100%;
-  padding: 14px;
-  background: #fff;
-  color: hotpink;
-  font-size: 16px;
-  font-weight: 600;
-  border: none;
-  border-top: 2px solid hotpink;
-  cursor: pointer;
-  transition: all 0.2s;
-}
+					.canvas-container .send-btn {
+					  position: static;
+					  width: 100%;
+					  padding: 14px;
+					  background: #fff;
+					  color: hotpink;
+					  font-size: 16px;
+					  font-weight: 600;
+					  border: none;
+					  border-top: 2px solid hotpink;
+					  cursor: pointer;
+					  transition: all 0.2s;
+					}
 
-.canvas-container .send-btn:hover {
-  background: hotpink;
-  color: white;
-}
-
+					.canvas-container .send-btn:hover {
+					  background: hotpink;
+					  color: white;
+					}
 </style>
-</head>
-
+<!--# include file="../includes/popup3.html" -->
 <div class="canvas-container">
-<div class="toolbox">
-<button id="brushBtn" class="active" title="Brush">✏️ brush</button>
-<button id="eraserBtn" title="Eraser">🧽 eraser</button>
-<button id="undoBtn" title="Undo">↺ undo</button>
-<button id="clearBtn" title="Clear">clear</button>
+	<div class="toolbox">
+		<button id="brushBtn" class="active" title="Brush">✏️ brush</button>
+		<button id="eraserBtn" title="Eraser">🧽 eraser</button>
+		<button id="undoBtn" title="Undo">↺ undo</button>
+		<button id="clearBtn" title="Clear">clear</button>
 
+		<div class="size-control">
+			<input type="range" id="brushSize" min="2" max="40" value="8" />
+		</div>
 
-  <div class="size-control">
-    <input type="range" id="brushSize" min="2" max="40" value="8">
-  </div>
+		<div class="color-wrapper">
+			<input type="color" id="colorPicker" value="#000000" />
+		</div>
+	</div>
+	<canvas id="drawingCanvas"></canvas>
 
-  <div class="color-wrapper">
-    <input type="color" id="colorPicker" value="#000000">
-  </div>
+	<button class="send-btn" id="sendBtn">
+		save the drawing (...to ur device lol)
+	</button>
 </div>
-<canvas id="drawingCanvas"></canvas>
 
-  <button class="send-btn" id="sendBtn">save the drawing (...to ur device ☹️)</button>
-
-</div>
-
-
-  <p style="margin-top: 10px;">its transparent + stretches on window resize, watch out!!</p>
+<p style="margin-top: 10px;">
+	its transparent + cursor gets weird after window resize, watch out!!
+</p>

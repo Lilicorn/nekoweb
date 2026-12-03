@@ -1,0 +1,193 @@
+<style>
+	  #dontshowpls {
+	      position: fixed;
+	      top: 450px;
+	      left: 14px;
+	      width: 200px;
+	      height: 130px;
+	      border-radius: 20px;
+	      border: 2px solid black;
+	      border-bottom-width: 6px;
+	      background: url('https://i.ibb.co/270pMLwr/ezgif-com-crop.gif');
+	      color: black;
+	z-index: 9998;
+	overflow: hidden;
+
+	  }
+
+
+	  #dontshowpls.closed{
+	  	height: 35px;
+	  }
+
+	  #dontshowpls *{
+	  	color: black;
+	  }
+
+	  #dontshowpls .popup-body {
+	      width: 100%;
+	      height: 60%;
+	      display: flex;
+	      align-items: center;
+	      justify-content: center;
+	      align-self: center;
+	      margin: auto;
+	  }
+
+	  #dontshowpls .popup-top {
+	      cursor: move;
+	      text-align: right;
+	      height: 30px;
+	      border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+	      border-top-right-radius: 20px;
+	      border-top-left-radius: 20px;
+	      padding-right: 10px;
+	      background-color: hotpink;
+
+
+	      touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	  }
+
+	  #dontshowpls .popup-content {
+	      background-color: white;
+	      width: 85%;
+	      height: 85%;
+	      padding: 5px;
+	  }
+
+	  #dontshowpls button {
+	      height: 20px;
+	      width: 20px;
+	      font-size:10px;
+	      background-color: white;
+	      border-radius: 5px;
+
+	      touch-action: manipulation;
+	  }
+	  #dontshowpls button[disabled="true"] {
+	      color: grey;
+	      background-color: lightgrey;
+	      border-style: inset;
+	  }
+	  #dontshowpls .hint{
+	  	padding: 0 10px;
+	      font-size:10px;
+	      width: max-content;
+	      background-color: rgba(128, 128, 128, 0.5);
+	      font-style: italic;
+	  }
+
+
+
+
+	  @media(max-width:912px){
+
+	  	#dontshowpls{
+	  		scale: 0.9;
+	  	}
+
+			.desktop{
+				display: none;
+			}
+			.mobile{
+				display: block;
+			}
+	  }
+	  @media(min-width:913px){
+			.desktop{
+				display: block;
+			}
+			.mobile{
+				display: none;
+			}
+	  }
+</style>
+
+<div id="dontshowpls" class="popup">
+	<div class="popup-top">
+		<button disabled="true" class="collapse_">_</button>
+		<button disabled="true">⃞</button>
+		<button class="removex">x</button>
+	</div>
+	<div class="popup-body">
+		<div class="popup-content">
+			<label for="noshow">
+				<input type="checkbox" name="noshow" />
+				dont show these again
+			</label>
+		</div>
+	</div>
+
+	<p class="hint">(drag 2 move it!)</p>
+	<script>
+				//This example uses vanilla JavaScript to accomplish draggable elements!
+				//You can choose to have an element with the class "popup-top" inside of your draggable popup that will act as the "handle" for the popup or it will attach to the element itself
+
+				function makeDraggable(element) {
+				    //Make an element draggable (or if it has a .popup-top class, drag based on the .popup-top element)
+				    let currentPosX = 0,
+				        currentPosY = 0,
+				        previousPosX = 0,
+				        previousPosY = 0;
+
+				    element.querySelector('.popup-top').onpointerdown = dragMouseDown;
+
+				    function dragMouseDown(e) {
+				        //Prevent any default action on this element (you can remove if you need this element to perform its default action)
+				       // e.preventDefault();
+				        //Get the mouse cursor position and set the initial previous positions to begin
+				        previousPosX = e.clientX;
+				        previousPosY = e.clientY;
+				        //When the mouse is let go, call the closing event
+				        document.onpointerup = closeDragElement;
+				        //call a function whenever the cursor moves
+				        document.onpointermove = elementDrag;
+				    }
+
+				    function elementDrag(e) {
+				        //Prevent any default action on this element (you can remove if you need this element to perform its default action)
+				        //e.preventDefault();
+				        //Calculate the new cursor position by using the previous x and y positions of the mouse
+				        currentPosX = previousPosX - e.clientX;
+				        currentPosY = previousPosY - e.clientY;
+				        //Replace the previous positions with the new x and y positions of the mouse
+				        previousPosX = e.clientX;
+				        previousPosY = e.clientY;
+				        //Set the element's new position
+				        element.style.top = (element.offsetTop - currentPosY) + 'px';
+				        element.style.left = (element.offsetLeft - currentPosX) + 'px';
+				    }
+
+				    function closeDragElement() {
+				        //Stop moving when mouse button is released and release events
+				        document.onpointerup = null;
+				        document.onpointermove = null;
+				    }
+				}
+
+				makeDraggable(document.querySelector('#dontshowpls'));
+
+
+
+
+
+
+
+
+		let check = document.querySelector('input[name="noshow"]');
+		check.checked = localStorage.getItem("noshow") === "true";
+
+		check.addEventListener("change", () => {
+			window.dispatchEvent(
+				new CustomEvent("noshow-changed", {
+					bubbles: true,
+					composed: true,
+					detail: { checked: check.checked }
+				})
+			);
+			console.log(check.checked);
+		});
+	</script>
+</div>
