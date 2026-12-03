@@ -61,6 +61,7 @@ const pageFiles = {
 };
 let blogScriptPromise;
 let drawingScriptPromise;
+let wikiScriptPromise;
 let currentRequest = 0;
 
 async function loadPage(page) {
@@ -78,6 +79,9 @@ async function loadPage(page) {
 	}
 	if (typeof window.destroyDrawingPage === "function") {
 		window.destroyDrawingPage();
+	}
+	if (typeof window.destroyDrawingPage === "function") {
+		window.destroyWikiPage();
 	}
 
 	try {
@@ -106,6 +110,10 @@ async function loadPage(page) {
 			await loadDrawingScript();
 			if (requestId !== currentRequest) return;
 			window.initDrawingPage();
+		} else if (page === "wikilanding") {
+			await loadWikiScript();
+			if (requestId !== currentRequest) return;
+			window.initWikiPage();
 		}
 	} catch (error) {
 		if (requestId !== currentRequest) return;
@@ -162,6 +170,29 @@ function loadDrawingScript() {
 	}
 
 	return drawingScriptPromise;
+}
+
+function loadWikiScript() {
+	if (typeof window.initWikiPage === "function") {
+		return Promise.resolve();
+	}
+
+	if (!wikiScriptPromise) {
+		wikiScriptPromise = new Promise((resolve, reject) => {
+			const script = document.createElement("script");
+			script.src = "./scripties/wikibrowse.js";
+			script.onload = resolve;
+			script.onerror = () => {
+				wikiScriptPromise = null;
+				reject(
+					new Error(`Could not load wiki script: ${script.src}`),
+				);
+			};
+			document.body.appendChild(script);
+		});
+	}
+
+	return wikiScriptPromise;
 }
 
 window.addEventListener("popstate", () =>
