@@ -1,3 +1,18 @@
+
+
+::selection{
+  color: hotpink;
+  background-image: url("https://i.ibb.co/270pMLwr/ezgif-com-crop.gif");
+  background: rgba(250, 123, 178, 0.468);
+	text-shadow:
+		-1px -1px 0 var(--outline),
+		1px -1px 0 var(--outline),
+		-1px 1px 0 var(--outline),
+		1px 1px 0 var(--outline);
+	text-decoration-line: underline;
+	
+}
+
 :root {
 	--outline: #661639;
 }
@@ -79,7 +94,6 @@ nav {
 	display: grid;
 	grid-template-columns: repeat(2, max-content);
 	gap: 0.15rem 1rem;
-	max-height: 200px !important;
 	width: 100%;
 }
 
@@ -235,6 +249,15 @@ u {
 	text-decoration-style: wavy;
 	/* omg this is heaven. ....*/
 }
+
+strong{
+	color: rgb(255, 179, 217);
+}
+
+s{
+	color: #ffffff91;
+}
+
 
 iframe:not(.exception) {
 	border: none;

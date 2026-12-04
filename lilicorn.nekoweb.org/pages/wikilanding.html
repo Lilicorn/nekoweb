@@ -1,9 +1,10 @@
 <style>
-	.oc-card{
+	.oc-card {
 		background-image: url('https://i.ibb.co/h1XwkZdW/N-vtelen.png');
 		background-size: 100% 100%;
 		width: 200px;
 		height: 200px;
+		box-sizing: border-box;
 		flex: 1 1 200px;
 		position: relative;
 		transform-origin: center center;
@@ -11,65 +12,166 @@
 		display: flex;
 		justify-content: center;
 		align-items: end;
+
+		padding-bottom: 30px;
 	}
-	#wikiresults{
+
+	.oc-card > a + a {
+		position: absolute;
+		right: 0;
+		bottom: -10px;
+		left: 0;
+		text-align: center;
+	}
+
+	#wikiresults {
 		display: flex;
 		flex-flow: row wrap;
 	}
 
-	.oc-card img{
-		width: 200px;
-		height: 200px;
+	.oc-card img {
+		width: 160px;
+		height: 160px;
 	}
 
-	.oc-card shadow{
+	.oc-card img+img {
 		display: block;
-		position: absolute;
-		top: 0;
-		left:0;
-		mask-image: url('https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png');	
-  mask-repeat: no-repeat;
-		width: 200px;
-		height: 200px;
+		height: 160px;
+		margin: 0 auto;
+		margin-top: -160px;
 	}
 
-	#wikifilter{
+
+	#wikisearch {
+		color: black;
+	}
+
+
+	#wikifilter {
 		margin: 10px 0;
 	}
 
-
+	.nametable {
+		position: absolute;
+		bottom: 20px;
+		background-color: #fff;
+		color: rgb(0, 0, 0);
+		padding: 5px 10px;
+		border: 2px solid rgb(0, 0, 0);
+		border-bottom-width: 4px;
+	}
 </style>
 
 <h1>the OC wiki!</h1>
-<img src="https://media1.tenor.com/m/-shXvHk06PYAAAAd/construction-worker.gif" width="100%" height="300" />
+
+<divider></divider>
+<p>oaky so currently this uses the artfight chibis which are &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low quaility BUT they
+	load easily hi.<br> oh and ofc these send u to <a href="https://artfight.net/~Lilicorn">my artfight</a> which you shoufl tooooootally follow :3</p>
+<img src="https://media1.tenor.com/m/-shXvHk06PYAAAAd/construction-worker.gif" width="95%" height="200"
+	style="margin: 10px;" />
 <h2>Home</h2>
+
 <div id="wikifilter" name="wikifilter">
-	search: <input type="search" id="wikisearch" style="color: black;"> 
+	search: <input type="search" id="wikisearch">
 </div>
+
 <div id="wikiresults" aria-label="browse">
-	<div class="oc-card" aria-label="oc" data-tag="anyád">
-		<shadow></shadow>
-		<img src="https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png">
+	<div class="oc-card" data-tag="powapowa">
+		<a href="https://artfight.net/character/6210277.powapowa" target="_blank">
+			<img src="https://i.ibb.co/1t0WFRKm/Project-Name-66.gif" alt="PowaPowa chibi">
+			<img src="https://i.ibb.co/3YWrpFhN/Project-Name-66-10.gif" alt="PowaPowa frame">
+		</a>
+		<a href="https://artfight.net/character/6210277.powapowa" target="_blank">
+			<p class="nametable">PowaPowa</p>
+		</a>
 	</div>
-	<div class="oc-card" aria-label="oc" data-tag="apád">
-		<img src="https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png">
+	<div class="oc-card" data-tag="d10'shii d10shii deetenshii">
+		<a href="https://artfight.net/character/6212621.d10shii" target="_blank">
+			<img src="https://i.ibb.co/WWw3QzXN/Project-Name-66-1.gif" alt="d10shii chibi">
+			<img src="https://i.ibb.co/Q7mxTSc9/Project-Name-66-11.gif" alt="d10shii frame">
+		</a>
+		<a href="https://artfight.net/character/6212621.d10shii" target="_blank">
+			<p class="nametable">d10&#39;shii</p>
+		</a>
 	</div>
-	<div class="oc-card" aria-label="oc">
-		<img src="https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png">
+	<div class="oc-card" data-tag="sebastian">
+		<a href="https://artfight.net/character/8908902.sebastian" target="_blank">
+			<img src="https://i.ibb.co/TxMDb43V/Project-Name-66-7.gif" alt="Sebastian chibi">
+			<img src="https://i.ibb.co/9mjd6cDm/Project-Name-66-17.gif" alt="Sebastian frame">
+		</a>
+		<a href="https://artfight.net/character/8908902.sebastian" target="_blank">
+			<p class="nametable">Sebastian</p>
+		</a>
 	</div>
-	<div class="oc-card" aria-label="oc">
-		<img src="https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png">
+	<div class="oc-card" data-tag="fang">
+		<a href="https://artfight.net/character/8933005.fang" target="_blank">
+			<img src="https://i.ibb.co/hJ7Pp0fD/Project-Name-66-8.gif" alt="Fang chibi">
+			<img src="https://i.ibb.co/Y4qwCwng/Project-Name-66-18.gif" alt="Fang frame">
+		</a>
+		<a href="https://artfight.net/character/8933005.fang" target="_blank">
+			<p class="nametable">Fang</p>
+		</a>
 	</div>
-	<div class="oc-card" aria-label="oc">
-		<img src="https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png">
+	<div class="oc-card" data-tag="xameron">
+		<a href="https://artfight.net/character/8060202.xameron-c" target="_blank">
+			<img src="https://i.ibb.co/qLL2hbdX/Project-Name-66-2.gif" alt="Xameron chibi">
+			<img src="https://i.ibb.co/dsWnGN0B/Project-Name-66-12.gif" alt="Xameron frame">
+		</a>
+		<a href="https://artfight.net/character/8060202.xameron-c" target="_blank">
+			<p class="nametable">Xameron</p>
+		</a>
 	</div>
-	<div class="oc-card" aria-label="oc">
-		<img src="https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png">
+	<div class="oc-card" data-tag="bxianfu">
+		<a href="https://artfight.net/character/8061192.bxianfu-c" target="_blank">
+			<img src="https://i.ibb.co/Zz3CZb1L/Project-Name-66-3.gif" alt="Bxianfu chibi">
+			<img src="https://i.ibb.co/20x1RH5v/Project-Name-66-13.gif" alt="Bxianfu frame">
+		</a>
+		<a href="https://artfight.net/character/8061192.bxianfu-c" target="_blank">
+			<p class="nametable">Bxianfu</p>
+		</a>
 	</div>
-	<div class="oc-card" aria-label="oc">
-		<img src="https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png">
+	<div class="oc-card" data-tag="lexopold">
+		<a href="https://artfight.net/character/11106893.lexopold-c-wip" target="_blank">
+			<img src="https://i.ibb.co/Kx9Z9HjZ/Untitled1109-0000-09-32-20260811165003.png" alt="Lexopold chibi">
+			<img src="https://i.ibb.co/20x1RH5v/Project-Name-66-13.gif" alt="Lexopold frame">
+		</a>
+		<a href="https://artfight.net/character/11106893.lexopold-c-wip" target="_blank">
+			<p class="nametable">Lexopold</p>
+		</a>
 	</div>
-	<div class="oc-card" aria-label="oc">
-		<img src="https://i.ibb.co/fYp9GcV4/c8dcee2a398278ac4b1122cb03f131f6.png">
+	<div class="oc-card" data-tag="pillou">
+		<a href="https://artfight.net/character/5897030.pillou" target="_blank">
+			<img src="https://i.ibb.co/kZ59wwR/Project-Name-66-4.gif" alt="Pillou chibi">
+			<img src="https://i.ibb.co/Z6NB22SM/Project-Name-66-14.gif" alt="Pillou frame">
+		</a>
+		<a href="https://artfight.net/character/5897030.pillou" target="_blank">
+			<p class="nametable">Pillou</p>
+		</a>
+	</div>
+	<div class="oc-card" data-tag="kréature kreature">
+		<a href="https://artfight.net/character/5946062.kreature" target="_blank">
+			<img src="https://i.ibb.co/3D6BVKf/Project-Name-66-5.gif" alt="Kreature chibi">
+			<img src="https://i.ibb.co/d9RgpwR/Project-Name-66-15.gif" alt="Kreature frame">
+		</a>
+		<a href="https://artfight.net/character/5946062.kreature" target="_blank">
+			<p class="nametable">Kr&eacute;ature</p>
+		</a>
+	</div>
+	<div class="oc-card" data-tag="ewe eve">
+		<a href="https://artfight.net/character/5976102.ewe" target="_blank">
+			<img src="https://i.ibb.co/vxPG0NWd/Project-Name-66-6.gif" alt="Ewe chibi">
+			<img src="https://i.ibb.co/fztrcqpm/Project-Name-66-16.gif" alt="Ewe frame">
+		</a>
+		<a href="https://artfight.net/character/5976102.ewe" target="_blank">
+			<p class="nametable">Ewe</p>
+		</a>
+	</div>
+	<div class="oc-card" data-tag="lily 2 lili">
+		<a href="https://artfight.net/character/6129253.lily-2-brawl-stars" target="_blank">
+			<img src="https://i.ibb.co/DDvS4FRC/Project-Name-66-9.gif" alt="Lily 2 special pin">
+		</a>
+		<a href="https://artfight.net/character/6129253.lily-2-brawl-stars" target="_blank">
+			<p class="nametable">Lily&nbsp;2</p>
+		</a>
 	</div>
 </div>
