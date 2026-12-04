@@ -1,16 +1,13 @@
-
-
-::selection{
-  color: hotpink;
-  background-image: url("https://i.ibb.co/270pMLwr/ezgif-com-crop.gif");
-  background: rgba(250, 123, 178, 0.468);
+::selection {
+	color: hotpink;
+	background-image: url("https://i.ibb.co/270pMLwr/ezgif-com-crop.gif");
+	background: rgba(250, 123, 178, 0.468);
 	text-shadow:
 		-1px -1px 0 var(--outline),
 		1px -1px 0 var(--outline),
 		-1px 1px 0 var(--outline),
 		1px 1px 0 var(--outline);
 	text-decoration-line: underline;
-	
 }
 
 :root {
@@ -75,10 +72,10 @@ body {
 	background-size: 200px;
 	display: grid;
 	grid-template-columns: 1fr 3fr;
+	grid-template-rows: auto 190px auto;
 	grid-template-areas:
 		"nav main"
 		"music main"
-		"chat main"
 		"chat main";
 	margin: auto;
 	width: 90%;
@@ -136,11 +133,40 @@ main {
 	min-width: 0;
 }
 
-#music {
+#asideshenanigans {
 	grid-area: music;
+	height: 190px !important;
+	width: 345px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+
+#asideshenanigans .carousel-inner {
+	height: 100%;
+}
+
+#asideshenanigans .carousel-inner * {
+	margin: auto;
+	text-align: center;
+}
+
+#asideshenanigans .carousel-item {
+	/*width: 300px;*/
+	height: 145px;
+	transition: 0s ease-in-out left;
+}
+
+#asideshenanigans .carousel-item.active {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+#asideshenanigans .carousel-control-prev,
+#asideshenanigans .carousel-control-next {
+	width: 8%;
 }
 
 #chat {
@@ -232,6 +258,7 @@ a {
 	text-decoration-line: underline;
 	text-decoration-style: wavy;
 	color: hotpink;
+	text-shadow: 0px 0px 5px #573e48 !important;
 }
 
 a:hover {
@@ -250,14 +277,13 @@ u {
 	/* omg this is heaven. ....*/
 }
 
-strong{
+strong {
 	color: rgb(255, 179, 217);
 }
 
-s{
+s {
 	color: #ffffff91;
 }
-
 
 iframe:not(.exception) {
 	border: none;
@@ -296,6 +322,7 @@ iframe.exception {
 .heartit {
 	text-align: center;
 	margin-top: -50px;
+	z-index: 10;
 }
 
 @media (max-width: 1100px) {
@@ -321,6 +348,10 @@ iframe.exception {
 			"music"
 			"main"
 			"chat";
+	}
+
+	#asideshenanigans {
+		width: 100%;
 	}
 
 	nav > h2 {
