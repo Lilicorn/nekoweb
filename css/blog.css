@@ -1,0 +1,133 @@
+#postcontainer {
+	width: 100%;
+	max-width: 800px;
+	background-color: rgba(79, 43, 63, 0.236);
+	border-radius: 15px;
+}
+
+.blog-embed {
+	display: none !important;
+}
+
+.post {
+	border-radius: 15px;
+	border: 3px dashed hotpink;
+	padding: 10px;
+	margin: 10px;
+	display: flex;
+	flex-flow: column wrap;
+}
+
+.post h2 {
+	margin: 0 0 5px 0;
+	order: 1;
+}
+
+.date {
+	order: 2;
+	color: lightgrey;
+	font-size: 12px;
+}
+
+.content {
+	order: 3;
+}
+
+.content .tags {
+	color: hotpink;
+	background-color: #0000005d;
+	padding: 5px 10px;
+	border-radius: 10px;
+}
+.content p {
+	margin: 20px 0px;
+	text-indent: 20px; /* vagy például 1.5em */
+}
+
+.content {
+	padding: 5px;
+}
+.tags {
+	order: 4;
+	color: hotpink;
+	background-color: #0000005d;
+	border-radius: 10px;
+}
+
+.content img {
+	max-width: 100%;
+}
+
+.content summary {
+	background-color: hotpink;
+	width: max-content;
+	padding: 5px 10px;
+	margin: 2px;
+	border-radius: 10px;
+	font-size: 14px;
+}
+.content details {
+	padding: 10px 5px;
+	border-left: 1px solid hotpink;
+	border-bottom: 1px solid hotpink;
+}
+
+.content blockquote {
+	font-style: italic;
+	border-left: 3px solid hotpink;
+	margin: 5px 10px;
+	padding: 5px 10px;
+	max-width: max-content;
+	color: #ffffff5d;
+}
+
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 1000;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+}
+
+/* Centered modal box */
+.modal-content {
+	background-image: url("https://i.ibb.co/M5G1hy5x/Project-Name-62.gif");
+	width: 300px;
+	padding: 20px;
+	border: 1px black solid;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+/* Close button (X) */
+.close {
+	float: right;
+	cursor: pointer;
+	font-size: 20px;
+	position: relative;
+	top: -15px;
+}
+
+.modal-content .titlebar {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.modal-content textarea {
+	height: 150px;
+}
+
+/* Form inputs */
+.modal-content input,
+.modal-content textarea,
+.modal-content button {
+	color: white;
+	background-image: url("https://i.ibb.co/M5G1hy5x/Project-Name-62.gif");
+	width: 100%;
+}

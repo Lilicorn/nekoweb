@@ -1,0 +1,38 @@
+.site-box {
+	background-image: url("https://lilicorn.nekoweb.org/lilicorn.nekoweb.org/assets/bg.gif"); /* Only your-username.nekoweb.org URLs allowed, use FULL url to your file like https://your-username.nekoweb.org/your-username.nekoweb.org/bg.png */
+	border-radius: 25px;
+	font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue",
+		sans-serif;
+	position: relative;
+}
+.site-box > a > p {
+	color: white;
+	font-weight: bold;
+	font-size: 18px;
+	text-align: right;
+	margin: 7px 20px 0 0;
+}
+
+.follow,
+.follow button {
+	font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue",
+		sans-serif !important;
+	background: none;
+	border: none;
+	color: white;
+	padding: 0;
+	margin: 5px 0;
+}
+
+.follow,
+.follow button,
+.follow:hover {
+	text-decoration-line: underline;
+	text-decoration-style: wavy;
+}
+
+@media (max-width: 912px) {
+	* {
+		font-size: 0.8em !important;
+	}
+}

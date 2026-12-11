@@ -1,0 +1,698 @@
+<style>
+						/*#stampwallwrapper {
+						padding-top: 20px;
+						height: 100px;
+						overflow: hidden;
+					}
+					#stampwall {
+
+						width: max-content;
+						display: flex;
+						flex-direction: row nowrap;
+						animation: stamp-scroll 60s linear infinite;
+					}
+					@keyframes stamp-scroll {
+						from {
+							transform: translateX(0%);
+						}
+						to {
+							transform: translateX(-100%);
+						}
+					}*/
+
+
+	/* https://blog.master.dev/infinite-marquee-animation-using-modern-css/ */
+
+					#stampwall{
+						   --s: 100px; /* size of the image */
+			 --d: 60s; /* animation duration */
+
+			 display: flex;
+			 height: 120px;
+			 align-items: flex-end;
+			 width: 100%;
+			 overflow: hidden;
+			 gap: 10px;
+						}
+						#stampwall > span, #stampwall > a {
+							display: inline-block;
+						  width: var(--s);
+		  offset: shape(from calc(var(--s)/-2) 50%, hline by calc(sibling-count() * var(--s)));
+		  animation: stamp-scroll var(--d) linear infinite calc(-1*sibling-index()*var(--d)/sibling-count());
+		    animation-direction: reverse;
+
+		}
+
+		#stampwall:hover > span,
+		#stampwall:hover > a {
+			animation-play-state: paused;
+		}
+
+		#stampwall a{
+			margin: 0;
+			padding: 0;
+		}
+			@keyframes stamp-scroll {
+			  to {offset-distance: 100%}
+			}
+</style>
+
+<h1>hi, i'm Lilicorn!</h1>
+<marquee direction="right" behavior="alternate" scrolldelay="60" hspace="20px">
+	<h2>welcome to my webcorner!</h2>
+</marquee>
+
+<divider></divider>
+
+<p>
+	my name is
+	<strong>Lili,</strong>
+	i'm an '08 girlie who uses she/they and is typing these lines from Hungary.
+	<br />
+	I will mainly use this site as a wiki for my OCs cuz i dont have a Toyhouse.
+	Plus i NEED to organize things. in a way that i like it. okay.
+</p>
+<p>other than thatttt</p>
+<p>
+	i love
+	<strong>drawing</strong>
+	and i recently got fixated on
+	<strong>coding</strong>
+	! which is good cuz this is supposed to be my future job yk. software dev.
+	not too shabby...
+</p>
+<p>
+	my other big interest is
+	<strong>Brawl Stars!</strong>
+	i dont often hop on nowadays but i am fixated enough on my mains
+	character-wise that i keep the app on my glowing rectangle no matter what.
+	<br />
+	dear
+	<a href="https://brawlstars.fandom.com/wiki/Buster">Buster brawl star</a>
+	please marry me........ OR convince Supercell to make
+	<a href="https://shipping.fandom.com/wiki/Fangster">Fangster</a>
+	canon.........
+</p>
+<p><i>uhh i think thats it for the intro, feel free to look around! :3</i></p>
+<p style="text-align:center;margin-top:20px !important;">
+	<img src="https://stxrryurii.nekoweb.org/stamps/construction.gif" />
+</p>
+<p style="text-align:center;">
+	also if you fw me you can now link meeee :333 /nf
+	<br />
+	<iframe
+		style="display:inline-block;height:33px;width:88px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;border-radius:10px;border:0"
+		src="https://lilicorn.nekoweb.org/includes/z_mybutton.html"
+	></iframe>
+
+	<textarea style="color:black;font-size:10px;">
+<iframe style="display:inline-block;height:33px;width:88px;box-sizing: border-box;margin: 0;padding: 0;overflow:hidden;border-radius:10px;border:0"src="https://lilicorn.nekoweb.org/includes/z_mybutton.html"></iframe></textarea
+	>
+</p>
+
+<div id="stampwall">
+	<span data-title="this stamp is sick asf">
+		<img
+			src="https://i.ibb.co/C5bJ3cCG/IMG-4123.gif"
+			alt="this stamp is sick asf"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="typo typo tyop">
+		<img
+			height="56"
+			width="99"
+			src="https://stxrryurii.nekoweb.org/stamps/typos.gif"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="i had a gacha phase">
+		<img
+			height="56"
+			width="99"
+			src="https://i.postimg.cc/Hsb7JHcv/IMG-1983.png"
+		/>
+	</span>
+	&nbsp;
+	<span
+		class="image-tooltip"
+		data-title="im on gods cringe compilation &lt;3"
+	>
+		<img
+			src="https://i.ibb.co/1Gdp1kcq/IMG-4104.png"
+			alt="im on gods cringe compilation &lt;3"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="infj">
+		<img
+			style="width:99px;height:56px;"
+			src="https://i.ibb.co/XfbxBb5Q/da8f2cn-d3297c2c-4020-4753-b010-29991bb04fc4.png"
+			alt="infj"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="digital artist">
+		<img src="https://i.ibb.co/F97vkNv/IMG-4122.gif" alt="digital artist" />
+	</span>
+	&nbsp;
+	<span class="image-tooltip" data-title="none of these words r in the bible">
+		<img
+			src="https://i.ibb.co/LdZNn5bQ/dawg.png"
+			alt="none of these words r in the bible"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="i also draw traditionally">
+		<img
+			src="https://i.ibb.co/svc1QQZS/IMG-4121.png"
+			alt="i also draw traditionally"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="ibispaintx user">
+		<img
+			src="https://i.ibb.co/4R365hXs/IMG-4120.png"
+			alt="ibispaintx user"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="yippee">
+		<img
+			style="width:99px;height:54px;"
+			src="https://i.ibb.co/27WMpMJd/IMG-4110.png"
+			alt="yippee"
+		/>
+	</span>
+	&nbsp;
+
+	<span data-title="fuh the internet /s">
+		<img
+			src="https://i.ibb.co/gN20R86/IMG-4114.gif"
+			alt="fuh the internet /s"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="bi bi">
+		<img src="https://i.ibb.co/j9wK1Zdg/IMG-4115.gif" alt="bi bi" />
+	</span>
+	&nbsp;
+	<span data-title="why did i add this one">
+		<img
+			style="width:90px;height:51px;"
+			src="https://files.catbox.moe/z0gfxs.gif"
+			alt="heart"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="dirty minded &lt;/3">
+		<img
+			src="https://i.ibb.co/ccttBFP0/IMG-4118.png"
+			alt="dirty minded &lt;/3"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="introvert alertttt">
+		<img
+			src="https://i.ibb.co/xKh4yqFZ/IMG-4117.gif"
+			alt="introvert alert"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="my melody 2">
+		<img
+			style="width:90px;height:51px;"
+			src="https://i.ibb.co/wZ3p8Pz5/IMG-4111.png"
+			alt="mymelody2"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="my sweet piano heart emoji">
+		<img src="https://i.ibb.co/dJ5C9mLj/IMG-4113.png" alt="mysweetpiano" />
+	</span>
+	&nbsp;
+	<span data-title="my melody 1">
+		<img src="https://i.ibb.co/kshrcY0L/IMG-4112.gif" alt="mymelody1" />
+	</span>
+	&nbsp;
+	<span
+		class="image-tooltip"
+		data-title="DRAW MY OCS PLSPLSPLS MY ARTFIGHT IS ~Lilicorn !!!!!"
+	>
+		<img
+			src="https://stxrryurii.nekoweb.org/stamps/drawmyocs.gif"
+			alt="DRAW MY OCS PLSPLSPLS MY ARTFIGHT IS ~Lilicorn !!!!!"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="i suck at talking hello">
+		<img
+			style="width:97px;height:55px;"
+			src="https://64.media.tumblr.com/e8c3fcb9c9d005fe3108d3107774da55/82f062ad64b65975-48/s100x200/8d15b71d0efccbafc99390167e088b000e630afb.pnj"
+			alt="i suck at talking hello"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="i love cute shit">
+		<img
+			style="width:95px;height:54px;"
+			src="https://i.ibb.co/whDnC2vR/d2bbedw-d0ad40f6-add4-41c0-b485-5ad200dd150f.gif"
+			alt="i love cute shit"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="fuck my chungus life">
+		<img
+			src="https://i.ibb.co/zTM5t6NC/IMG-4101.png"
+			alt="fuck my chungus life"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="joybaiting idk">
+		<img
+			src="https://i.ibb.co/Rk2byvvy/IMG-4103.png"
+			alt="joybaiting idk"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="i bleed sparkles and rainbows">
+		<img
+			style="width:101px;height:56px;"
+			src="https://files.catbox.moe/jehuvx.webp"
+			alt="i bleed sparkles and rainbows"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="laugh">
+		<img src="https://i.ibb.co/TM14DfKw/IMG-4100.gif" alt="laugh" />
+	</span>
+	&nbsp;
+	<span data-title="holographic &lt;3">
+		<img
+			src="https://i.ibb.co/YFDmFJ3s/IMG-4102.gif"
+			alt="holographic &lt;3"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="cringe but free">
+		<img
+			src="https://i.ibb.co/tT1rcHWf/IMG-4098.png"
+			alt="cringe but free"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="pinkiepie and fluttershy!!">
+		<img
+			height="56"
+			width="99"
+			src="https://i.postimg.cc/VL4nN0Ty/GIF-20250316-075825-422-1.gif"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="im childish :P">
+		<img
+			height="56"
+			width="99"
+			src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/c23add62-50a4-4787-b674-28dc92d70a66/dztq5c-d1cfd9b5-3db6-459d-b211-ae273097c450.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTpmaWxlLmRvd25sb2FkIl0sIm9iaiI6W1t7InBhdGgiOiIvZi9jMjNhZGQ2Mi01MGE0LTQ3ODctYjY3NC0yOGRjOTJkNzBhNjYvZHp0cTVjLWQxY2ZkOWI1LTNkYjYtNDU5ZC1iMjExLWFlMjczMDk3YzQ1MC5naWYifV1dfQ.QuAFZ6M0iID7v44-MPaSMLZH9hktrWb-_6t31jDfwrw"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="maybe WE should make a website">
+		<img
+			height="56"
+			width="99"
+			src="https://stxrryurii.nekoweb.org/stamps/website.gif"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="breakcore / jungle / dnb / i hate genre discourse">
+		<img src="https://i.ibb.co/DDzBrf7d/IMG-4099.png" alt="breakcore" />
+	</span>
+	&nbsp;
+	<span data-title="rave lights IDK?">
+		<img
+			style="width:97px;height:55px;"
+			src="https://64.media.tumblr.com/41f3bf62eb8f7610c32791210326c0bb/b37e650235511eb9-20/s100x200/e807e71f7cd8d33b879a8437c1c61c53a8fd60f0.gifv"
+			alt="rave lights?"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="sewerslvt">
+		<img src="https://i.ibb.co/JwMcLZtM/IMG-4096.gif" alt="sewerslvt" />
+	</span>
+	&nbsp;
+	<a
+		href="https://www.youtube.com/watch?v=vHeSZswwpRw&list=PLU5pSDAlz6VldCm4usFAUIuN_ONXb99X2&index=5"
+		target="_blank"
+		rel="noreferrer noopener"
+	>
+		<span data-title="transmissions by convexity">
+			<img
+				style="width:99px;height:56px;"
+				src="https://i.ibb.co/v46GZWyf/stampgen-ezgif-com-resize.gif"
+				alt="transmissions by convexity"
+			/>
+		</span>
+	</a>
+	&nbsp;
+	<a
+		href="https://youtu.be/5QyyjKeMGAE?si=YZmRiRVpOc80by51"
+		target="_blank"
+		rel="noreferrer noopener"
+	>
+		<span data-title="bi pride skybreak">
+			<img
+				style="width:99px;height:56px;"
+				src="https://i.ibb.co/tMZxm9ZC/stampgen-ezgif-com-resize.gif"
+				alt="bi pride skybreak"
+			/>
+		</span>
+	</a>
+	&nbsp;
+	<a
+		href="https://youtu.be/5QyyjKeMGAE?si=YZmRiRVpOc80by51"
+		target="_blank"
+		rel="noreferrer noopener"
+	>
+		<span data-title="half blood by skybreak">
+			<img
+				style="width:99px;height:56px;"
+				src="https://i.ibb.co/9kPjNz2D/stampgen-6-ezgif-com-resize.gif"
+				alt="half blood by skybreak"
+			/>
+		</span>
+	</a>
+	&nbsp;
+	<a
+		href="https://www.youtube.com/playlist?list=OLAK5uy_l_Pg8Z7QmhPZxcCfF57KIJ7abeiJqK_zc"
+		target="_blank"
+		rel="noreferrer noopener"
+	>
+		<span data-title="notapes by splitter">
+			<img
+				style="width:99px;height:56px;"
+				src="https://i.ibb.co/mdz3zVf/stampgen-3-ezgif-com-resize.gif"
+				alt="notapes by splitter"
+			/>
+		</span>
+	</a>
+	&nbsp;
+	<a
+		href="https://youtu.be/WvPaY9uCMKg?si=_oIXWq9-09piUbpx"
+		target="_blank"
+		rel="noreferrer noopener"
+	>
+		<span data-title="limits vip by splitter">
+			<img
+				style="width:99px;height:56px;"
+				src="https://i.ibb.co/V0mSWv1Y/stampgen-4-ezgif-com-resize.gif"
+				alt="limits vip by splitter"
+			/>
+		</span>
+	</a>
+	&nbsp;
+	<a
+		href="https://www.youtube.com/playlist?list=OLAK5uy_mdwM5EvsQKGMB5CRdQjHiELlJKq8XxgwI"
+		target="_blank"
+		rel="noreferrer noopener"
+	>
+		<span data-title="4urmind by splitter">
+			<img
+				style="width:99px;height:56px;"
+				src="https://i.ibb.co/hxnF9YKy/stampgen-2-ezgif-com-resize.gif"
+				alt="4urmind by splitter"
+			/>
+		</span>
+	</a>
+	&nbsp;
+	<span data-title="dupstep on racism off :cool:">
+		<img
+			style="width:99px;height:56px;"
+			src="https://i.ibb.co/gZ08034x/stampgen-5-ezgif-com-cut.gif"
+			alt="dupstep on racism off"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="edm&lt;3">
+		<img src="https://i.ibb.co/mpkxHPq/IMG-4091.gif" alt="edm&lt;3" />
+	</span>
+	&nbsp;
+	<span data-title="headfone">
+		<img src="https://i.ibb.co/67C06zjf/IMG-4093.gif" alt="headfone" />
+	</span>
+	&nbsp;
+	<span
+		class="image-tooltip"
+		data-title="i dont judge ur music taste cuz mine sucks even more"
+	>
+		<img
+			src="https://i.ibb.co/tTkLdcT7/IMG-4095.gif"
+			alt="i dont judge ur music taste cuz mine sucks even more"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="multishipper">
+		<img src="https://i.ibb.co/Kc7k8RZ0/IMG-4092.png" alt="multishipper" />
+	</span>
+	&nbsp;
+	<span data-title="niche interests">
+		<img
+			src="https://i.ibb.co/tMM0RtWY/IMG-4094.gif"
+			alt="nicheinterests"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="delusional.gif">
+		<img
+			src="https://64.media.tumblr.com/f3bcaeba416056e6de318eca751ba3c2/1449579a23d903ad-6f/s100x200/ef75bf8815e2264f177f7f2df162813684dfee6b.webp"
+			alt="delusional.gif"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="italk2myself.gif">
+		<img
+			src="https://file.garden/ahV9RxoejgfGlwKX/Imgs/stamps/Alone"
+			alt="italk2myself.gif"
+		/>
+	</span>
+	<span data-title="im lazy.gif">
+		<img
+			src="https://file.garden/ahV9RxoejgfGlwKX/Imgs/stamps/Lazy"
+			alt="im lazy.gif"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="cringe culture iz ded">
+		<img
+			src="https://i.ibb.co/DDHQB50s/IMG-4087.png"
+			alt="cringecultureisdead"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="art block">
+		<img src="https://i.ibb.co/5hqxgCMX/IMG-4086.png" alt="artclock" />
+	</span>
+	&nbsp;
+
+	<span data-title="ginger hair propaganda">
+		<img
+			src="https://i.ibb.co/nNbMGm2X/IMG-4085.png"
+			alt="ginger hair propaganda"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="BERRY BRAWL STARRRRR">
+		<img
+			style="width:90px;height:55px;"
+			src="https://64.media.tumblr.com/29879cf0cbfe72774172a317b40af4be/5193786628756876-a6/s640x960/ed493754dc9481e13893e144fe6fe588eacc0f28.gifv"
+			alt="BERRY BRAWL STARRRRR"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="CHESTER :p">
+		<img
+			style="width:99px;height:56px;"
+			src="https://64.media.tumblr.com/38a2ef76a66a11213e3ffb895aea8a8e/35742f9752fc3be1-f3/s250x400/d4a6ace5e4ae781a0b71250ef66abe3d69597943.pnj"
+			alt="CHESTER :p"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="SHADE IS MY GOAT">
+		<img
+			style="width:99px;height:56px;"
+			src="https://64.media.tumblr.com/0d0bbef9ed4aff64be8f5dd138231bf5/22b7b4e68e7c80a9-1f/s100x200/7a55f9a09a979f482cd27dc42110482329b7d4f8.gifv"
+			alt="SHADE IS MY GOAT"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="FEMBOY BUSTER lolol">
+		<img
+			style="width:99px;height:56px;"
+			src="https://64.media.tumblr.com/d734da1da8b0ad1e3fcf3fb3417b8f69/a26cdf297fbee4f5-17/s250x400/5e3d5a2613c9f54a5d82c8be6ce7c0e817423d5a.pnj"
+			alt="FEMBOY BUSTER &lt;33333"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="FANGSTER IS CANON">
+		<img
+			style="width:99px;height:56px;"
+			src="https://64.media.tumblr.com/8c97b01ea3bd25b684a3fa613fc5a095/a26cdf297fbee4f5-a3/s250x400/be5aa1139437175a8383ed1b16b76739f7d352d2.pnj"
+			alt="FANGSTER IS CANON"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="BUSTER BRAWL STARS !!!!! (MY GOAT)">
+		<img
+			style="width:99px;height:56px;"
+			src="https://64.media.tumblr.com/92f4ab6db547f8e831fbb2a2d5f56ebf/a26cdf297fbee4f5-56/s250x400/f383dc3ec3928b9fc3ac5b5576d91705fb023df1.pnj"
+			alt="BUSTER PLS MARRY ME"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="sarcastic">
+		<img
+			src="https://i.ibb.co/wZK3jSKx/IMG-4082.png"
+			alt="sarcastic"
+			style="height:55px;"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="UNICORN LOVERRRR">
+		<img
+			src="https://i.ibb.co/VpwWMXKt/IMG-4079.gif"
+			alt="UNICORN LOVERRRR"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="headphone addict">
+		<img
+			src="https://i.ibb.co/Cp59ZWZS/IMG-4080.png"
+			alt="headphone addict"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="kindness3">
+		<img src="https://i.ibb.co/B1MbfBp/IMG-4077.png" alt="kindness3" />
+	</span>
+	&nbsp;
+	<span data-title="kindness2">
+		<img src="https://i.ibb.co/27xxWbc9/IMG-4076.gif" alt="kindness2" />
+	</span>
+	&nbsp;
+	<span data-title="kindness">
+		<img src="https://i.ibb.co/whtpS61n/IMG-4075.png" alt="kindness" />
+	</span>
+	&nbsp;
+	<span data-title="i use emoticons">
+		<img
+			src="https://i.postimg.cc/QM7Dy5yh/d7dv3lv-66e29a93-7b0c-4a2b-95b7-cc8fc77e9be5.gif"
+			alt="i use emoticons"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="dumbass lowk">
+		<img src="https://i.ibb.co/gFHdft8B/IMG-4074.png" alt="dumbass lowk" />
+	</span>
+	&nbsp;
+	<span data-title="autism">
+		<img src="https://i.ibb.co/DstP8k0/IMG-4073.png" alt="autism" />
+	</span>
+	&nbsp;
+	<span data-title="dreamer ooooooo">
+		<img src="https://i.ibb.co/SwN52bFf/IMG-4072.gif" alt="dreamer" />
+	</span>
+	&nbsp;
+	<span data-title="i &lt;3 bows">
+		<img
+			src="https://i.ibb.co/TFwLXwT/IMG-4078.png"
+			alt="i &lt;3 bows"
+			style="height:55px;"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="i &lt;3 chocolate (i really do i have a problem)">
+		<img
+			src="https://i.ibb.co/FbcqX4Sq/IMG-4070.png"
+			alt="i &lt;3 chocolate"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="i &lt;3 diys">
+		<img src="https://i.ibb.co/HfZd3kpK/IMG-4066.png" alt="i &lt;3 diys" />
+	</span>
+	&nbsp;
+	<span data-title="i &lt;3 bunnies">
+		<img
+			src="https://i.ibb.co/1tY3xR8k/IMG-4068.png"
+			alt="i &lt;3 bunnies"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="i &lt;3 cats">
+		<img src="https://i.ibb.co/GQvGj8vJ/IMG-4067.png" alt="i &lt;3 cats" />
+	</span>
+	&nbsp;
+	<span data-title="fanGIRL">
+		<img src="https://i.ibb.co/Frv6D63/IMG-4069.gif" alt="fanGIRL" />
+	</span>
+	&nbsp;
+	<span data-title="thighs............">
+		<img src="https://i.ibb.co/ksBJVZwm/IMG-4065.png" alt="thighs" />
+	</span>
+	&nbsp;
+	<span data-title="fuck yes im girly">
+		<img
+			src="https://i.ibb.co/5XdSDpGr/IMG-4064.gif"
+			alt="fuck yes im girly"
+		/>
+	</span>
+	&nbsp;
+
+	<span data-title="dancing car">
+		<img src="https://i.ibb.co/7tdJPjSV/IMG-4063.gif" alt="dancing car" />
+	</span>
+	&nbsp;
+	<span data-title="evil car">
+		<img
+			style="width:99px;height:56px;"
+			src="https://64.media.tumblr.com/177729545ac2b1b4d8269df3fab0701a/772a6c5f5f7c3182-2a/s100x200/49f2be5afe1090d15cdaaf45396b59990076f114.pnj"
+			alt="evil car"
+		/>
+	</span>
+	&nbsp;
+	<span data-title="car">
+		<img
+			style="width:100px;height:56px;"
+			src="https://64.media.tumblr.com/5369c00ab13d8066618e82ff020e4e31/772a6c5f5f7c3182-dd/s100x200/5433096132901e9091d9966e0e4c474a2807ab86.jpg"
+			alt="car"
+		/>
+	</span>
+</div>
+<div style="text-align:center;font-size:10px">
+	^^ not my stamps (except for all the music taste related stamps from
+	<img
+		style="width:35px;height:20px;"
+		src="https://i.ibb.co/gZ08034x/stampgen-5-ezgif-com-cut.gif"
+		alt="stampgen-5-ezgif-com-cut.gif"
+	/>
+	&nbsp;until
+	<img
+		style="width:35px;height:20px;"
+		src="https://i.ibb.co/v46GZWyf/stampgen-ezgif-com-resize.gif"
+		alt="stampgen-ezgif-com-resize.gif"
+	/>
+	)
+	<br />
+	hover over to see what they're about!
+</div>
+<div style="text-align:center;">
+	<img
+		style="width:50px;height:50px;"
+		src="https://media.tenor.com/QtY6tQ2KWcIAAAAj/hearts.gif"
+		alt="hearts.gif"
+	/>
+</div>

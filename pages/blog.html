@@ -1,0 +1,52 @@
+<!--blogcode-->
+<!-- change to your iframe link here -->
+<iframe
+	class="blog-embed"
+	src="https://arpilmyroomim.neocities.org/embed/index.html?userId=f1468a"
+	frameborder="none"
+></iframe>
+<!--change to your iframe link here -->
+<div class="title">
+	<h2>lili's blog corner!</h2>
+	<a
+		style="cursor:pointer;text-shadow: none !important; text-decoration-line: underline; text-decoration-style: wavy;color: hotpink;"
+		onclick="openAskBox()"
+	>
+		askbox
+	</a>
+	|
+	<a href="https://tilde.club/~april/bloggable/">credits!!</a>
+	|
+	<input type="search" id="searchbar" placeholder="search by tags..." style="color: black;"/>
+
+	<br />
+	
+<divider></divider>
+</div>
+
+<div height="100%" id="postcontainer">Loading...</div>
+
+<div id="askModal" class="modal">
+	<div class="modal-content">
+		<div class="titlebar">
+			<span style="position: relative; top: -9px;">Ask Box</span>
+			<span class="close" onclick="closeAskBox()">&times;</span>
+		</div>
+
+		<form id="askForm">
+			<input
+				type="text"
+				name="username"
+				placeholder="Username or Website link"
+				required
+			/>
+			<br />
+			<br />
+			<textarea name="message" placeholder="Message" required></textarea>
+			<br />
+			<br />
+			<button type="submit">Send</button>
+		</form>
+	</div>
+</div>
+<!--blogcode-->

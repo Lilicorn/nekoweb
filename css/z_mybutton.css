@@ -1,0 +1,13 @@
+#lilicornsverycoolbutton {
+	display: inline-block;
+	height: 33px;
+	width: 88px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+#lilicornsverycoolbutton img {
+	width: 100%;
+	height: 100%;
+}
