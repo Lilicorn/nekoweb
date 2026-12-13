@@ -132,7 +132,7 @@ nav a {
 }
 
 nav > * {
-	transform: rotate(-1deg);
+	transform: rotate(-2deg);
 }
 aside > ws-widget {
 	transform: rotate(-3deg);
